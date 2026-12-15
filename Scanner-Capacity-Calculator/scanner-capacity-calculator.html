@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scanner Capacity Calculator</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAvCAYAAAB+OePrAAAACXBIWXMAAAsSAAALEgHS3X78AAAE1ElEQVRYw72Zb2gbZRzHvxfzZ10S2h1FlIrmxaAW5BbXgVClDRPG1GIrKJP5wrCNTQbWVHwhKYxaaIcwbMgLsUFrKlPW+WKZhFnHdM3YSoRW2xO5DAa24lBkxGZt2uZf44tdNMk9z91zl6Q/KEmT5/fcJ8/9/h9XLBZhRJJChwuAC4BHY+ksgFVelBZhUDhWyKTQ4ZaB+gH0GLxeTIaO6IFWhUwKHS0AvAB8AJ5AfWUFQBhAgBelVd2QMpxP/mtG42UKgI8Gq4BMCh0+AMM7BFcuKQDDvCgFqJDy6UWM2hvXaoP5KRcAoPDH39i+8w9qsFsvL0rLFZCyU0T02B3XaoOt7yCszx6C+cBh4pr8/Ayyt64iG4vrhU4B8JScqwQZBvAmK5z93dOw9p7UdTzZaAgbk2E9sDFelDwAYJI/cLFoWXv3o+XyD7oBH+ieRPNUFLYj3bp1TawLbUe64Rj7EpyTN+wZnJOHfWgCdv9xluXu0huz/NqiBWgfmlDdMT8/U/E/zU4BwPb6ewCA9Nhnals2VzsONaJbPO1wBiPE77bvJrAZHkf2+x9RvJch/rgm7yBMbU8S9df9byAb/YlKyYsSxwTZ8u0l4kWy0RDSH31MhKuW3QOvYdeJEcXnxbUkVvsOUvcoQZq0NqcBrvvHmQABYCP4NdKjp4g22nT05docx/rCUaLtrfvHdTtNZvoGMhfOEUzCB67VZgzS4mknnuL62Ihh794InUdxLak4TevzzxiEFATiba4h3aF4L4PMdEB5rX2dxiDN7i4l5Fys5ipi68o1JcQjj9cnmANALv5rzZCkO6EWU9VPkqDI6s1aUh34Wb07RQrUjRLToy5DkIp+Y/vP5YYAcq02RdTQOhDq7S6up4hhqVYhhRvKgaxoQhbuKJ3E2vVczZBN3kFl1Lh1lbR0uRpyVqk4p4R86ZhmdjCUZmNxJkiFTeYX7ipshTXX0jIYqcjIz8/QEsSi5kkCwGZYmaN3nRjRbZvmzjY4RieJ321+8QlNLVIBKfe7l0lFAcnzHKOTMHe2MVf0zuBFYkWfuXAOudnbJLWl8m7RRCIvl/SH7xNLLGfwoma/Yvcfh31ogghYSMSxETpPUw0TQxAvSuFyt/8vFc7extanZ6j9ijM4DNPePeQOce4mstGQovIpJOK4f/otWgZLVUNWTDCSQocXwOckTcfYoGqXqNWymjvbwDkdsAgCNr/6Ri3FfsCL0rDWmGURwD4joCVvzXx3CbmFX4yUdSsA3NUzIRKkB8B1NUfYPXCWqbUtJOLIL95ETvwZ+cRvLNCv8KIUYZ2qBQC8Q82le/fA4T+jWWLRTnr7r99JLcgUL0pe5tzNi5IPwJJaTXj/2CDWBvp1l13mA4eRW1pQhBx5zMg+nyybsi2zjAAtnnbYDr0IS8+rmmaQHj2FzPQN6nBKF6QM6pazEfOs0tq7H9auHpif7q7I08W1JNJn364eBmgCakIaBS233YceexgWQcDWlWvVjsMEyARZKyjL/LEuUzV5Mw8pIzUaUFe3KG/qVvN6BlmSg7WuZzqckYdNWnGUIqpPGOoOKYP2y4VAM8Pt9ckFjLHmzShkWSwNA+ijLFE8SdhxyKp8H8b/Ty9W5NOL1KUNrgdkGawPD0bbASO2tyOQjZJ/AcYGMzoN0IjnAAAAAElFTkSuQmCC">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <script src="assets/xlsx.full.min.js"></script>
   <style>
     body { font-family: 'Segoe UI', system-ui, sans-serif; }
     .result-card {
@@ -39,6 +39,8 @@
       width: 100%;
     }
     .hidden-field { display: none !important; }
+    .attention-pulse { animation: attentionPulse 0.9s ease-in-out 3; border-color: #2563eb !important; }
+    @keyframes attentionPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); } 50% { box-shadow: 0 0 0 6px rgba(37,99,235,0.35); } }
     .fade-in { animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .help-modal { transition: opacity 0.2s ease, visibility 0.2s ease; }
@@ -57,14 +59,14 @@
 <body class="min-h-screen bg-gradient-to-br from-slate-50 to-red-50">
 
   <!-- Header -->
-  <header class="bg-white border-b border-gray-200 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-4">
       <div class="flex items-center gap-4">
         <img src="product.png" alt="Qualys" style="height:36px;width:auto" />
         <div class="h-7 w-px bg-gray-200"></div>
         <div>
           <h1 class="text-base font-bold text-gray-900 leading-tight">Scanner Capacity Calculator</h1>
-          <p class="text-xs text-gray-400 mt-0.5">v1.2</p>
+          <p class="text-xs text-gray-400 mt-0.5">v1.3</p>
         </div>
       </div>
       <div class="ml-auto flex items-center gap-3">
@@ -74,9 +76,10 @@
           </svg>
           Ballpark estimates only — actual results vary by environment
         </span>
-        <button onclick="openHelp()" title="How to use this tool"
-          class="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center hover:bg-blue-100 transition text-sm font-bold">
-          ?
+        <button onclick="openHelp()" aria-label="Open help and user guide" title="Open help &amp; user guide (Esc closes it)"
+          class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm ring-2 ring-blue-200 transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Help &amp; Guide
         </button>
       </div>
     </div>
@@ -96,6 +99,27 @@
 
       <div class="px-6 py-5 space-y-7 text-sm text-gray-700">
 
+        <!-- Quick start -->
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+          <p class="font-semibold text-gray-900 mb-2">Quick start</p>
+          <ol class="list-decimal list-inside space-y-1 text-xs text-gray-700 leading-relaxed">
+            <li>Pick a <strong>Scan Type</strong> and enter your alive IPs (or number of jobs for MAP / WAS).</li>
+            <li>Describe your scanner (type, vCPUs, RAM, CPU MHz, HT) and set <strong>P</strong> and <strong>ML Scaling</strong> to match your Option Profile.</li>
+            <li>Read the blue card: the scanner count and the <strong>Parallelism Tradeoff</strong> table (split into jobs vs left as 1 job).</li>
+            <li>Enter a <strong>Desired Scan Duration</strong> and/or your <strong>Scanner Pool Size</strong> to fill in the <strong>Scan Time Planner</strong>.</li>
+            <li>Download the results as <strong>.xlsx</strong> or <strong>.csv</strong>.</li>
+          </ol>
+          <p class="text-xs text-gray-500 mt-3 mb-1.5 font-medium">Jump to:</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="helpJump('help-config')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">Scan configurations</button>
+            <button type="button" onclick="helpJump('help-scanner')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">Scanner appliance</button>
+            <button type="button" onclick="helpJump('help-perf')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">P &amp; ML Scaling</button>
+            <button type="button" onclick="helpJump('help-slices')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">Jobs &amp; slices</button>
+            <button type="button" onclick="helpJump('help-results')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">Reading the results</button>
+            <button type="button" onclick="helpJump('help-planner')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 transition">Scan Time Planner</button>
+          </div>
+        </div>
+
         <!-- Overview -->
         <div>
           <h3 class="font-semibold text-gray-900 mb-2 flex items-center gap-2">
@@ -105,12 +129,12 @@
           <p class="text-gray-600 leading-relaxed">This tool does two things:</p>
           <ul class="text-gray-600 text-sm mt-2 space-y-1 list-disc list-inside leading-relaxed">
             <li><strong>Scanner sizing</strong> — estimates how many Qualys scanner appliances you need to scan a given set of targets in one parallel pass, with a parallelism tradeoff table showing speed vs. resource options.</li>
-            <li><strong>Scan Time Planner</strong> — given a time window (e.g. 10h overnight) or an existing scanner pool, shows which scanner spec and count will meet your goal, and how long your current setup will actually take.</li>
+            <li><strong>Scan Time Planner</strong> — given a time window (e.g. 10h overnight) or an existing scanner pool, shows which scanner spec and count will meet your goal, and how long your current setup will actually take. It is always visible; until you fill in a duration or pool size it shows a prompt.</li>
           </ul>
         </div>
 
         <!-- Scan Target Info -->
-        <div>
+        <div id="help-config" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-red-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-red-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
@@ -122,7 +146,7 @@
               <p class="font-medium text-gray-800 mb-1">Scan Type</p>
               <ul class="space-y-1 text-gray-600 text-xs">
                 <li><span class="font-semibold">VM</span> — Vulnerability Management host scan. Uses target IP count.</li>
-                <li><span class="font-semibold">PC</span> — Policy Compliance scan. Uses target IP count. Higher scan cost per slice than VM.</li>
+                <li><span class="font-semibold">PC</span> — Policy Compliance scan. Uses target IP count. Scanning one IP costs 4 capacity units (VM/PCI cost 2), so a slice costs twice as much as a VM slice of the same size.</li>
                 <li><span class="font-semibold">PCI</span> — PCI DSS compliance scan. Uses target IP count. Same slice cost as VM but significantly longer per-burst time (~60–120 min vs 5–10 min for VM/PC).</li>
                 <li><span class="font-semibold">MAP</span> — Discovery / network mapping scan. Uses job count instead of IPs.</li>
                 <li><span class="font-semibold">WAS</span> — Web Application Scanning. Uses job count. Fixed capacity constants apply.</li>
@@ -133,14 +157,14 @@
               <p class="text-gray-600 text-xs">These are the alive IPs that will be scanned in parallel. Obtain from a MAP scan or a network ping sweep.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
-              <p class="font-medium text-gray-800 mb-1">Number of Scan Jobs <span class="text-xs font-normal text-gray-400">(MAP / WAS only)</span></p>
+              <p class="font-medium text-gray-800 mb-1">Number of MAP / WAS Jobs <span class="text-xs font-normal text-gray-400">(MAP / WAS only)</span></p>
               <p class="text-gray-600 text-xs">One job per scan target (web app or network segment). Each job is dispatched independently to the scanner.</p>
             </div>
           </div>
         </div>
 
         <!-- Scanner Appliance Config -->
-        <div>
+        <div id="help-scanner" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-purple-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
@@ -167,22 +191,23 @@
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">vScanner CPUs &amp; Memory <span class="text-xs font-normal text-gray-400">— CPU:RAM sizing</span></p>
-              <p class="text-gray-600 text-xs mb-2">Ideal ratio is <strong>1 vCPU : 2–3 GB RAM</strong> (max 1:4). Recommended tiers:</p>
+              <p class="text-gray-600 text-xs mb-2">Pick the ratio by workload, not just scale:</p>
               <ul class="text-xs text-gray-600 space-y-0.5">
-                <li><span class="font-semibold">Min stable:</span> 2 vCPUs / 4 GB RAM</li>
-                <li><span class="font-semibold">Small–Medium:</span> 4 vCPUs / 8 GB RAM</li>
-                <li><span class="font-semibold">Enterprise:</span> 8 vCPUs / 16 GB RAM and above</li>
+                <li><span class="font-semibold">1:2</span> — standard, uniform load</li>
+                <li><span class="font-semibold">1:3</span> — medium–high load, WAS scans</li>
+                <li><span class="font-semibold">1:4</span> — heavy web pages, very large jobs (full port range, max QIDs)</li>
               </ul>
+              <p class="text-gray-600 text-xs mt-1">If you see high memory usage, system locks, or swapping, move from 1:2 toward 1:3 or 1:4.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-blue-400">
               <p class="font-medium text-gray-800 mb-1">External Scanners to Use <span class="text-xs font-normal text-gray-400">— Perimeter type only</span></p>
-              <p class="text-gray-600 text-xs">The number of Virtual Perimeter scanners available in your pool (default: <strong>40</strong>). The Scan Time Planner uses this as a hard cap — the <em>Scanners for Goal</em> column will never suggest exceeding this count, and the “add scanners” recommendation will flag when reaching the goal would require more than your defined limit.</p>
+              <p class="text-gray-600 text-xs">The number of Virtual Perimeter scanners available in your pool (default: <strong>40</strong>). The Scan Time Planner uses this as a hard cap — the <em>Scanners Needed</em> column will never suggest exceeding this count (a small “max” badge marks capped values), and the “add scanners” recommendation will flag when reaching the goal would require more than your defined limit.</p>
             </div>
           </div>
         </div>
 
         <!-- Scan Performance Settings -->
-        <div>
+        <div id="help-perf" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-green-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -192,18 +217,18 @@
           <div class="space-y-3">
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-green-400">
               <p class="font-medium text-gray-800 mb-1">Parallel Host Scans per Scanner per Slice (P) <span class="text-xs text-green-600 font-semibold">&#9654; drives slice &amp; job math</span></p>
-              <p class="text-gray-600 text-xs">Set in the Scan Performance settings in your Option Profile. Range: 1–50. Recommended default: <strong>30</strong>. P defines how many target IPs are scanned concurrently within one slice. A scanner handles <strong>one slice per job at a time</strong> — to run more slices in parallel on the same scanner, split large jobs into multiple smaller jobs. Avoid extreme P values (e.g. 50) unless scanners are well-resourced and the network can handle it.</p>
+              <p class="text-gray-600 text-xs">Set in the Scan Performance settings in your Option Profile. Range: 1–50. Recommended default: <strong>30</strong>. P defines how many target IPs are scanned concurrently within one slice: a slice covers <strong>P × scaling</strong> IPs and costs <strong>P × scaling × per-IP cost</strong> capacity units. A scanner handles <strong>one slice per job at a time</strong> — to run more slices in parallel on the same scanner, split large jobs into multiple smaller jobs. Avoid extreme P values (e.g. 50) unless scanners are well-resourced and the network can handle it.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">Parallel ML Scaling (ON / OFF)</p>
-              <p class="text-gray-600 text-xs">When <strong>ON</strong>, the Qualys ML engine spawns <strong>3&times;P</strong> parallel processes per scanner. Recommended: <strong>OFF</strong> by default. Enable only if your scanners are adequately sized and the environment is validated for high-parallelism loads. Match this setting to what is configured in your Option Profile.</p>
+              <p class="text-gray-600 text-xs">When <strong>ON</strong>, the Qualys ML engine spawns <strong>3&times;P</strong> parallel processes per scanner, so each slice covers 3&times; as many IPs (and costs 3&times; as much capacity). Recommended: <strong>OFF</strong> by default. Enable only if your scanners are adequately sized and the environment is validated for high-parallelism loads. Match this setting to what is configured in your Option Profile.</p>
             </div>
           </div>
         </div>
 
 
         <!-- Jobs & Slices Concept -->
-        <div>
+        <div id="help-slices" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-yellow-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -213,11 +238,15 @@
           <div class="space-y-3">
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">What is a slice?</p>
-              <p class="text-gray-600 text-xs">A scan job is divided into one or more <strong>slices</strong>, each covering up to <strong>P</strong> target IPs. Total slices = ceil(Target IPs ÷ P). Each slice is dispatched to a scanner as a unit of work.</p>
+              <p class="text-gray-600 text-xs">A scan job is divided into one or more <strong>slices</strong>. Each slice covers up to <strong>P × scaling</strong> target IPs (scaling is 3 with Parallel ML Scaling ON, otherwise 1), and all IPs in a slice are scanned in parallel. Total slices = ceil(Target IPs ÷ (P × scaling)). Each slice is dispatched to a scanner as a unit of work.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-3">
+              <p class="font-medium text-gray-800 mb-1">Slice cost &amp; scanner capacity</p>
+              <p class="text-gray-600 text-xs"><strong>Slice cost</strong> = P × scaling × per-IP scan cost (VM/PCI = 2, PC = 4). Scanner capacity is measured in the same cost units, and a scanner accepts a <em>whole</em> slice only if its capacity covers the slice cost — e.g. capacity 300 fits a slice cost of up to 300 (150 IPs for VM). Max slices a scanner can run at once = floor(capacity ÷ slice cost); if that is 0 the spec is <strong>too low</strong> for the chosen P.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-yellow-400">
               <p class="font-medium text-gray-800 mb-1">One slice per job at a time</p>
-              <p class="text-gray-600 text-xs">A scanner is assigned <strong>one slice per job at a time</strong>. To run more slices in parallel on the same scanner, <strong>split large jobs into multiple smaller jobs</strong> — each job contributes one slice to the scanner simultaneously, increasing throughput without adding hardware.</p>
+              <p class="text-gray-600 text-xs">A scanner is assigned <strong>one slice per job at a time</strong>; the job's remaining slices queue even if the scanner has spare capacity. To run more slices in parallel on the same scanner, <strong>split large jobs into multiple smaller jobs</strong> — each job contributes one slice to the scanner simultaneously, increasing throughput without adding hardware. Throughout the tool, <strong>split</strong> means the scan is divided into several jobs, and <strong>1 job</strong> means it is left as one large job.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">Bursts</p>
@@ -227,7 +256,7 @@
         </div>
 
         <!-- Understanding Results -->
-        <div>
+        <div id="help-results" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-gray-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -252,15 +281,19 @@
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">Max Slices in Parallel / Scanner</p>
-              <p class="text-gray-600 text-xs">How many simultaneous slices (one per concurrent job) a single scanner can handle at once. Driven by scanner capacity, CPU speed, and ML Scaling setting — then capped by the <strong>Concurrent Scans and Maps</strong> limit (you can't run more jobs/slices than that across the pool).</p>
+              <p class="text-gray-600 text-xs">How many simultaneous slices (one per concurrent job) a single scanner can handle at once = floor(scanner capacity ÷ slice cost), rounded down because a scanner only accepts whole slices. Driven by scanner capacity, CPU speed, P and the ML Scaling setting — then capped by the <strong>Concurrent Scans and Maps</strong> limit (you can't run more jobs/slices than that across the pool).</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">Total Slices</p>
-              <p class="text-gray-600 text-xs">Total number of slices required to cover all target IPs = ceil(Target IPs ÷ P). This is the total unit of work to be distributed across the scanner pool.</p>
+              <p class="text-gray-600 text-xs">Total number of slices required to cover all target IPs = ceil(Target IPs ÷ (P × scaling)). This is the total unit of work to be distributed across the scanner pool.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-blue-400">
+              <p class="font-medium text-gray-800 mb-1">If left as 1 job</p>
+              <p class="text-gray-600 text-xs">The tradeoff table's last column shows how long the same scanner count would take if you did <strong>not</strong> split the scan: each scanner takes one slice at a time, so bursts = ceil(Total Slices ÷ Scanners). Compare it with the split column to see how much splitting into the <strong>Jobs to Create</strong> count saves.</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-gray-300">
               <p class="font-medium text-gray-800 mb-1">Estimated Scan Duration</p>
-              <p class="text-gray-600 text-xs">Each row's duration ≈ bursts × avg time per burst (ballpark): <strong>~5–10 min for VM/PC</strong>, <strong>~60–120 min for PCI</strong>. Actual speed varies by: number of open ports, scan settings (port range, authenticated vs. non-authenticated), target network connectivity and response speed, and number of vulnerabilities to detect and process.</p>
+              <p class="text-gray-600 text-xs">Each row's duration ≈ bursts × avg time per burst (ballpark): <strong>~5–10 min for VM/PC</strong>, <strong>~60–120 min for PCI</strong>, unless you enter your own time in <strong>Avg Scan Time per Host</strong>. Actual speed varies by: number of open ports, scan settings (port range, authenticated vs. non-authenticated), target network connectivity and response speed, and number of vulnerabilities to detect and process.</p>
             </div>
           </div>
         </div>
@@ -290,7 +323,7 @@
         </div>
 
         <!-- Scan Time Planner -->
-        <div>
+        <div id="help-planner" class="scroll-mt-20">
           <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
             <span class="w-5 h-5 bg-blue-100 rounded flex items-center justify-center">
               <svg class="w-3 h-3 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -300,11 +333,21 @@
           <div class="space-y-3">
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">Overview</p>
-              <p class="text-gray-600 text-xs">The Scan Time Planner appears inside the main blue card when you enter a <strong>Desired Scan Duration</strong> or <strong>Scanner Pool Size</strong>. It shows a table across standard scanner specs plus your current config. Average scan times are predefined per scan type (VM/PC: ~7.5 min/round, WAS: ~10 min/job, PCI: ~60 min/round, MAP: ~25 min/job).</p>
+              <p class="text-gray-600 text-xs">The Scan Time Planner is always shown inside the main blue card. Until you enter a <strong>Desired Scan Duration</strong> or <strong>Scanner Pool Size</strong> it shows the standard specs and a prompt (the two input fields pulse once when the page loads); once you enter either value it becomes a table across standard scanner specs plus your current config. Average scan times are predefined per scan type (VM/PC: ~7.5 min/round, WAS: ~10 min/job, PCI: ~60 min/round, MAP: ~25 min/job), unless you enter your own (see below).</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-amber-400">
+              <p class="font-medium text-gray-800 mb-1">Your own scan speed (Avg Scan Time per Host)</p>
+              <p class="text-gray-600 text-xs mb-1">Optional. If real scans in your environment run slower (or faster) than the defaults — slow networks, heavy option profiles, authenticated scans — enter your own time and <strong>every duration</strong> (main card, tradeoff table, planner and exports) uses it instead. The value is kept per scan type, and <strong>Use default</strong> clears it. For MAP and WAS the field becomes <strong>Avg Time per MAP Job</strong> / <strong>Avg Time per WAS Job</strong>.</p>
+              <ul class="text-gray-600 text-xs space-y-1">
+                <li><span class="font-semibold">What to enter:</span> how long one host typically takes to finish scanning, using the min / hr / day toggle next to the input. All hosts in a slice are scanned in parallel, so this is the time per round.</li>
+                <li><span class="font-semibold text-amber-700">Not total time ÷ IPs.</span> 3,000 IPs in 10 h is <em>not</em> 12 seconds per host — hosts are scanned in parallel. If you only know the total, use the helper.</li>
+                <li><span class="font-semibold">Work it out from a past scan:</span> enter the IPs (or jobs) scanned, scanners used, how many jobs it ran as and the actual duration (days, hours and/or minutes). The tool works out the rounds that scan took — ceil(slices ÷ (scanners × slices per scanner)), or ceil(jobs ÷ scanners) for MAP/WAS — and divides the duration by them. It assumes the past scan used the P, ML Scaling and scanner spec entered above. Example: 3,000 IPs, P=30, 2 scanners, 1 job, 10 h → 100 slices, 50 rounds → 12 min per round.</li>
+                <li>Scanner counts on the main card don't change — they come from scanner capacity. What changes is how long each round takes, and so how many scanners the planner needs to fit your Desired Scan Duration.</li>
+              </ul>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-blue-400">
               <p class="font-medium text-gray-800 mb-1">Desired Scan Duration</p>
-              <p class="text-gray-600 text-xs">How long you have to complete the scan — enter in <strong>hours</strong> or <strong>minutes</strong> using the toggle next to the input (e.g. 10 hrs for an overnight window, or 60 min for a short batch). Activates the <em>Scanners Needed</em> column, showing the minimum scanner count to meet your duration at each spec. Uses the predefined average time for the selected scan type. For Perimeter type, the count is capped at your <strong>External Scanners to Use</strong> limit (a small “max” badge appears when capped).</p>
+              <p class="text-gray-600 text-xs">How long you have to complete the scan — enter in <strong>days</strong>, <strong>hours</strong> or <strong>minutes</strong> using the toggle next to the input (e.g. 2 days for a weekend window, 10 hrs for an overnight window, or 60 min for a short batch). Activates the <em>Scanners Needed</em> column, showing the minimum scanner count to meet your duration at each spec. Uses the predefined average time for the selected scan type, or your own Avg Scan Time per Host when set. For Perimeter type, the count is capped at your <strong>External Scanners to Use</strong> limit (a small “max” badge appears when capped).</p>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-green-400">
               <p class="font-medium text-gray-800 mb-1">Scanner Pool Size</p>
@@ -313,7 +356,9 @@
                 <li><span class="font-semibold">Rounds</span> — how many rounds the scan would take at each spec tier with your current pool.</li>
                 <li><span class="font-semibold">Est. Duration</span> — rounds × the predefined avg time for the scan type.</li>
                 <li><span class="font-semibold">vs Current</span> — % faster (▼ green) or slower (▲ red) relative to your config row.</li>
-                <li><span class="font-semibold">Your Config row</span> — when a <strong>Desired Scan Duration</strong> is set, this row's <em>Est. Duration</em> reflects your <strong>actual</strong> pool count (labelled “with your N scanners”), while preset rows show the time at the scanner count each would need to hit the goal.</li>
+                <li><span class="font-semibold">split vs 1 job</span> — every VM/PC/PCI cell shows two lines. <em>split</em> assumes the scan is divided into several jobs so each scanner runs up to <em>Max Jobs</em> slices in parallel; <em>1 job</em> assumes one large job where each scanner takes one slice at a time and the rest queue. With 1 job, a bigger spec does not shorten the scan — only more scanners or fewer, larger slices (higher P) do.</li>
+                <li><span class="font-semibold">View: Both / Split into jobs / Single job</span> — the switch above the table picks what is shown. <em>Single job</em> treats your whole alive-IP list as <strong>one job</strong>: Max Jobs is replaced by “Slices / scanner” (always 1), and the scanner counts, durations and recommendations are sized only for that case. An info note under the table also summarises the one-job scenario (slices, scanners needed, time with your pool).</li>
+                <li><span class="font-semibold">Est. Duration vs Your Pool</span> — when a <strong>Desired Scan Duration</strong> is set, <em>Est. Duration</em> is the time at the scanner count each spec needs to hit the goal, and the <em>Your Pool</em> column shows the time with your <strong>actual</strong> pool (✓ = enough, +N = scanners short) for every row, so all rows are comparable.</li>
               </ul>
             </div>
             <div class="bg-gray-50 rounded-lg p-3 border-l-2 border-purple-400">
@@ -324,12 +369,15 @@
                 <li><span class="font-semibold">Add scanners</span> — minimum extra scanners of your current spec to meet the goal (capped at External Scanners to Use for Perimeter).</li>
                 <li><span class="font-semibold">Upgrade spec</span> — smallest standard tier that meets the goal with your existing pool count.</li>
                 <li><span class="font-semibold">Split the target list</span> — break the scan into smaller target lists to fit the window without changing scanners.</li>
-                <li><span class="font-semibold">Enable ML Scaling (×3)</span> — projects impact of turning on Parallel ML Scaling without any hardware change.</li>
+                <li><span class="font-semibold">Goal shorter than one round</span> — if the goal is below a single round (~7.5 min for VM/PC), it can't be met; the table shows the minimum scanners for one round and says so.</li>
+                <li><span class="font-semibold">Spec “too low”</span> — a spec whose capacity is below the cost of one slice at your P can't accept a slice; use a larger spec or lower P.</li>
+                <li><span class="font-semibold">Increase P</span> — larger slices mean fewer slices, which cuts the scanners needed when the scan runs as <em>one large job</em>; it barely changes the count when the scan is already split into jobs.</li>
+                <li><span class="font-semibold">Enable ML Scaling (×3)</span> — makes slices 3× larger (~3× fewer slices): up to 3× fewer rounds for a single large job, a small gain when already split into jobs.</li>
               </ul>
             </div>
             <div class="bg-gray-50 rounded-lg p-3">
               <p class="font-medium text-gray-800 mb-1">How spec affects total scan time</p>
-              <p class="text-gray-600 text-xs">A larger scanner spec increases <strong>Max Jobs per Scanner</strong> (more slices processed per round). More slices per round → fewer rounds → lower total time, even if per-round wall-clock time stays the same. Per-round time is driven by network topology and scan option profile, not scanner spec. <strong>Note:</strong> the <strong>Concurrent Scans and Maps</strong> limit caps Max Jobs per scanner — once a spec reaches that cap, a larger spec won't reduce time further until you raise the limit (or add scanners).</p>
+              <p class="text-gray-600 text-xs">A larger scanner spec increases <strong>Max Jobs per Scanner</strong> (more slices processed per round) — <em>when the scan is split into several jobs</em>. More slices per round → fewer rounds → lower total time, even if per-round wall-clock time stays the same. A scan left as one large job runs one slice per scanner regardless of spec. Per-round time is driven by network topology and scan option profile, not scanner spec. <strong>Note:</strong> the <strong>Concurrent Scans and Maps</strong> limit caps Max Jobs per scanner — once a spec reaches that cap, a larger spec won't reduce time further until you raise the limit (or add scanners).</p>
             </div>
           </div>
         </div>
@@ -394,8 +442,8 @@
 
           <!-- MAP/WAS: Scan job count -->
           <div id="field-mapwas-jobs" class="mb-4 hidden-field">
-            <label class="block text-sm font-medium text-gray-700 mb-1">Number of Scan Jobs</label>
-            <p id="mapwas-jobs-hint" class="text-xs text-gray-400 mb-2">One job per target</p>
+            <label id="mapwas-jobs-label" class="block text-sm font-medium text-gray-700 mb-1">Number of MAP Jobs</label>
+            <p id="mapwas-jobs-hint" class="text-xs text-gray-400 mb-2">One MAP job per target</p>
             <input type="number" id="scanJobs" value="10" min="0"
               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               oninput="recalculate()" />
@@ -422,14 +470,15 @@
           <!-- Scan Time Goal (VM/PC only) -->
           <div id="field-time-goal" class="mb-4 border border-blue-100 bg-blue-50 rounded-xl p-4">
             <label class="block text-sm font-medium text-gray-700 mb-1">Desired Scan Duration <span class="text-xs text-gray-400 font-normal">(optional)</span></label>
-            <p class="text-xs text-gray-400 mb-2">How long you have to complete the scan — enter hours or minutes using the toggle (e.g. 10 hrs overnight, or 60 min for short batches). This unlocks the <strong class="text-blue-600">Scan Time Planner</strong> on the right — use it to find the right spec and scanner count for your window instead of sizing for maximum parallelism.</p>
+            <p class="text-xs text-gray-400 mb-2">How long you have to complete the scan — enter in days, hours or minutes using the toggle (e.g. 2 days for a weekend window, 10 hrs overnight, or 60 min for a short batch). This unlocks the <strong class="text-blue-600">Scan Time Planner</strong> on the right — use it to find the right spec and scanner count for your window instead of sizing for maximum parallelism.</p>
             <div class="flex items-center gap-2">
               <input type="number" id="timeGoalHours" value="" min="1" max="168" step="0.5" placeholder="e.g. 10"
                 class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                 oninput="recalculate()" />
               <div class="flex rounded-lg overflow-hidden border border-gray-300 text-xs font-medium">
-                <button id="tgu-hrs" onclick="setTimeGoalUnit('hrs')" class="px-2.5 py-1.5 bg-blue-600 text-white">hrs</button>
-                <button id="tgu-min" onclick="setTimeGoalUnit('min')" class="px-2.5 py-1.5 bg-white text-gray-500">min</button>
+                <button id="tgu-days" onclick="setTimeGoalUnit('days')" class="px-2 py-1.5 bg-white text-gray-500">days</button>
+                <button id="tgu-hrs" onclick="setTimeGoalUnit('hrs')" class="px-2 py-1.5 bg-blue-600 text-white">hrs</button>
+                <button id="tgu-min" onclick="setTimeGoalUnit('min')" class="px-2 py-1.5 bg-white text-gray-500">min</button>
               </div>
             </div>
           </div>
@@ -441,6 +490,60 @@
             <input type="number" id="poolSizeInput" min="1" placeholder="e.g. 2"
               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               oninput="recalculate()" />
+          </div>
+
+          <!-- Custom scan speed (per-round / per-job time override) -->
+          <div id="field-scan-speed" class="mb-4 border border-gray-200 bg-gray-50 rounded-xl p-4">
+            <label id="round-time-label" for="roundTimeInput" class="block text-sm font-medium text-gray-700 mb-1">Avg Scan Time per Host <span class="text-xs text-gray-400 font-normal">(optional)</span></label>
+            <p id="round-time-hint" class="text-xs text-gray-400 mb-2"></p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <input type="number" id="roundTimeInput" min="0.5" max="1440" step="0.5" placeholder="default ~7.5"
+                class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                oninput="onRoundTimeInput()" />
+              <div class="flex rounded-lg overflow-hidden border border-gray-300 text-xs font-medium">
+                <button type="button" id="rtu-min" onclick="setRoundTimeUnit('min')" class="px-2 py-1.5 bg-blue-600 text-white">min</button>
+                <button type="button" id="rtu-hr" onclick="setRoundTimeUnit('hr')" class="px-2 py-1.5 bg-white text-gray-500">hr</button>
+                <button type="button" id="rtu-day" onclick="setRoundTimeUnit('day')" class="px-2 py-1.5 bg-white text-gray-500">day</button>
+              </div>
+              <button type="button" id="round-time-clear" onclick="clearRoundTime()"
+                class="hidden text-xs text-blue-600 font-medium hover:underline whitespace-nowrap">Use default</button>
+            </div>
+            <details class="mt-3">
+              <summary class="text-xs font-medium text-blue-600 cursor-pointer select-none">Work it out from a past scan</summary>
+              <div class="mt-3 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label id="past-count-label" class="block text-[11px] font-medium text-gray-500 mb-1">Alive IPs scanned</label>
+                    <input type="number" id="pastCount" min="1" placeholder="e.g. 3000"
+                      class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  </div>
+                  <div id="past-jobs-wrap">
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">Jobs it ran as</label>
+                    <input type="number" id="pastJobs" min="1" value="1" placeholder="1"
+                      class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">Scanners used</label>
+                    <input type="number" id="pastScanners" min="1" placeholder="e.g. 2"
+                      class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">Actual duration</label>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="pastDurD" min="0" placeholder="days"
+                        class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                      <input type="number" id="pastDurH" min="0" max="23" placeholder="hrs"
+                        class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                      <input type="number" id="pastDurM" min="0" max="59" placeholder="min"
+                        class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="calcPastScan()"
+                  class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-3 py-1.5 transition">Calculate</button>
+                <div id="past-scan-result"></div>
+              </div>
+            </details>
           </div>
 
           <div id="field-perf-settings" class="border-t border-gray-100 pt-4 mt-2">
@@ -571,18 +674,18 @@
               <p class="text-xs font-semibold text-purple-800 mb-2">📐 CPU : RAM Sizing Reference</p>
               <table class="w-full text-xs text-purple-700">
                 <thead><tr class="border-b border-purple-200">
-                  <th class="text-left pb-1 font-semibold">Profile</th>
+                  <th class="text-left pb-1 font-semibold">Load Type</th>
                   <th class="text-center pb-1 font-semibold">vCPUs</th>
                   <th class="text-center pb-1 font-semibold">RAM</th>
                   <th class="text-center pb-1 font-semibold">Ratio</th>
                 </tr></thead>
                 <tbody id="sizing-ref-tbody" class="divide-y divide-purple-100">
-                  <tr><td class="py-1">Min stable</td><td class="text-center">2</td><td class="text-center">4 GB</td><td class="text-center">1:2</td></tr>
-                  <tr><td class="py-1">Small / Medium</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">8 GB</td><td class="text-center">1:2</td></tr>
-                  <tr><td class="py-1">Enterprise</td><td class="text-center font-semibold">8 and above</td><td class="text-center font-semibold">16 GB and above</td><td class="text-center">1:2</td></tr>
+                  <tr><td class="py-1">Standard, uniform load</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">8 GB</td><td class="text-center">1:2</td></tr>
+                  <tr><td class="py-1">Medium–high load, WAS scans</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">12 GB</td><td class="text-center">1:3</td></tr>
+                  <tr><td class="py-1">Heavy web pages, very large jobs (full port range, max QIDs)</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">16 GB</td><td class="text-center">1:4</td></tr>
                 </tbody>
               </table>
-              <p id="sizing-ref-note" class="mt-2 text-xs text-purple-600">Ideal ratio: <strong>1:2 or 1:3</strong> (vCPU:GB). Max: 1:4.</p>
+              <p id="sizing-ref-note" class="mt-2 text-xs text-purple-600">Pick the ratio by workload: <strong>1:2</strong> standard uniform load, <strong>1:3</strong> medium–high load / WAS scans, <strong>1:4</strong> heavy web pages or very large jobs (full port range, max QIDs).</p>
             </div>
 
             <!-- Disk recommendation -->
@@ -595,6 +698,7 @@
             <div id="perimeter-enterprise-note" class="hidden-field mt-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
               <p class="text-xs font-semibold text-blue-800 mb-1">🏢 Large Enterprise / High Load</p>
               <p class="text-xs text-blue-700 leading-relaxed">For large enterprise environments or scanners under sustained high load, consider upgrading to <strong>16 vCPUs / 32 GB RAM</strong> for increased throughput and stability.</p>
+              <p class="text-xs text-blue-700 leading-relaxed mt-1">If you observe high memory usage, system locks, or swapping, follow the <strong>1:3</strong> or <strong>1:4</strong> CPU:RAM ratio recommendations above instead of 1:2.</p>
             </div>
           </div>
 
@@ -643,7 +747,8 @@
                     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2 text-amber-300" title="Minimum jobs to create for this strategy — one lever among scanner count and specs">Jobs to Create</th>
                     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Slices/Burst</th>
                     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Bursts</th>
-                    <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Est. Duration</th>
+                    <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2" title="Duration when the scan is split into the 'Jobs to Create' count shown">Est. Duration<br><span class="text-[10px] font-normal normal-case tracking-normal opacity-70">(split into jobs)</span></th>
+                    <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2 text-blue-200/80" title="Duration if you leave the scan as one large job: each scanner takes one slice at a time and the rest queue">If left as<br>1 job</th>
                   </tr>
                 </thead>
                 <tbody id="tradeoff-rows" class="divide-y divide-gray-400/25"></tbody>
@@ -655,9 +760,10 @@
           </div>
 
           <!-- Scan Time Planner (embedded in blue card) -->
-          <div id="card-time-goal" class="hidden-field bg-gray-500/30 rounded-xl mt-5 p-5 border border-gray-400/30">
+          <div id="card-time-goal" class="bg-gray-500/30 rounded-xl mt-5 p-5 border border-gray-400/30">
             <p class="text-white text-sm font-bold uppercase tracking-widest mb-1">Scan Time Planner</p>
             <p id="time-goal-subtitle" class="text-blue-200/70 text-xs mb-4"></p>
+            <div id="planner-view-toggle"></div>
             <div id="time-planner-table" class="overflow-x-auto mb-4"></div>
             <div id="time-planner-recs" class="space-y-2"></div>
           </div>
@@ -698,7 +804,7 @@
           <div id="card-maxjobs" class="result-card bg-blue-50 rounded-2xl shadow-sm border border-blue-100 p-5">
             <p class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">Max Slices in Parallel / Scanner</p>
             <div id="result-maxjobs" class="text-3xl font-bold text-blue-800 mb-1">—</div>
-            <p class="text-xs text-blue-400">max simultaneous jobs (1 slice per job at a time)</p>
+            <p id="result-maxjobs-note" class="text-xs text-blue-400">max simultaneous jobs (1 slice per job at a time)</p>
           </div>
           <div id="card-slices" class="result-card bg-blue-50 rounded-2xl shadow-sm border border-blue-100 p-5">
             <p class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">Total Slices</p>
@@ -712,7 +818,7 @@
           <h3 class="text-sm font-semibold text-gray-700 mb-3">How to read these results</h3>
           <div id="explanation-text" class="text-sm text-gray-500 space-y-2 leading-relaxed">
             <p>Adjust the inputs on the left to see estimates update in real time.</p>
-            <p><strong>Jobs &amp; Slices:</strong> A scan job is divided into one or more slices, each covering up to P target IPs. A scanner is assigned <strong>one slice per job at a time</strong>. To run more slices on the same scanner simultaneously, <strong>split large jobs into multiple smaller jobs</strong> — each job contributes one slice to the scanner at once, increasing parallel throughput without adding hardware.</p>
+            <p><strong>Jobs &amp; Slices:</strong> A scan job is divided into one or more slices, each covering up to P × scaling target IPs. A scanner is assigned <strong>one slice per job at a time</strong>. To run more slices on the same scanner simultaneously, <strong>split large jobs into multiple smaller jobs</strong> — each job contributes one slice to the scanner at once, increasing parallel throughput without adding hardware.</p>
             <p>These are <strong>ballpark</strong> estimates based on standard Qualys scan profile settings, recommended scanner sizing, and normal target network conditions — assuming <strong>this is the only scan running on the scanner</strong>. A concurrent scan on the same scanner will reduce throughput. Actual results also vary by: scan preferences, network speed, QID count, port list, intermediate hops, and environment settings.</p>
           </div>
         </div>
@@ -789,6 +895,12 @@ function closeHelp() {
   panel.classList.add('translate-x-full');
   document.body.style.overflow = '';
 }
+function helpJump(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('help-modal').classList.contains('invisible')) closeHelp();
+});
 function closeHelpIfBackdrop(e) {
   if (e.target === document.getElementById('help-modal') ||
       e.target === document.querySelector('#help-modal > .absolute')) {
@@ -802,6 +914,8 @@ function closeHelpIfBackdrop(e) {
 let state = {
   scanType: 'VM',
   mlScaling: 'OFF',
+  roundTimeOverride: {}, // per-scan-type user override of the per-round / per-job time, in minutes
+  roundTimeUnit: 'min', // display unit for the Avg Scan Time field (min/hr/day) — storage above is always minutes
 };
 
 // ─────────────────────────────────────────────
@@ -825,24 +939,42 @@ const K = {
   DEFAULT_PARALLEL_SLICES: 1,     // Default number of slices sent per scan per scanner in parallel
 };
 
+// Per-round / per-job time estimates (minutes) — single source of truth for every duration.
+// `mins` = point estimate used by the planner & MAP/WAS card; `min`–`max` = the tradeoff range.
+const DEFAULT_ROUND_TIME = {
+  VM:  { mins: 7.5, min: 5,  max: 10  },
+  PC:  { mins: 7.5, min: 5,  max: 10  },
+  PCI: { mins: 60,  min: 60, max: 120 },
+  MAP: { mins: 25,  min: 25, max: 25  },
+  WAS: { mins: 10,  min: 10, max: 10  },
+};
+
+// Returns the effective round time for a scan type: the user's own value when set, else the defaults.
+function getRoundTime(scanType) {
+  const v = state.roundTimeOverride[scanType];
+  return v > 0
+    ? { mins: v, min: v, max: v, custom: true }
+    : { ...DEFAULT_ROUND_TIME[scanType], custom: false };
+}
+
 // ─────────────────────────────────────────────
 // FORMULA HELPERS
 // ─────────────────────────────────────────────
-function calcB14(scanType, cpus) {
-  // Max slice cost without ML scaling
-  if (scanType === 'VM' || scanType === 'PCI') return cpus * K.VM_SCAN_COST;
-  if (scanType === 'PC')  return cpus * K.PC_SCAN_COST;
-  if (scanType === 'WAS') return K.WAS_SCAN_COST;
-  return K.MAP_SCAN_COST; // MAP
+function calcPerIPCost(scanType) {
+  // Capacity cost of scanning ONE IP: VM/PCI = 2, PC = 4
+  return scanType.toLowerCase() === 'pc' ? K.PC_SCAN_COST : K.VM_SCAN_COST;
 }
 
-function calcB15(scanType, cpus) {
-  // Max slice cost with ML scaling
-  if (scanType === 'VM' || scanType === 'PCI') return cpus * K.VM_SCAN_COST * 3;
-  if (scanType === 'PC')  return cpus * K.PC_SCAN_COST * 3;
-  if (scanType === 'WAS') return K.WAS_SCAN_COST;
-  return K.MAP_SCAN_COST; // MAP
+function calcSliceCost(scanType, mlScaling, p) {
+  // Slice COST (capacity units) = slice size in IPs (P x scaling) x per-IP cost. MAP/WAS: fixed cost per job.
+  const st = scanType.toLowerCase();
+  if (st === 'was') return K.WAS_SCAN_COST;
+  if (st === 'map') return K.MAP_SCAN_COST;
+  return calcSliceIPs(scanType, mlScaling, p) * calcPerIPCost(scanType);
 }
+
+function calcB14(scanType, p) { return calcSliceCost(scanType, 'OFF', p); } // slice cost without ML scaling
+function calcB15(scanType, p) { return calcSliceCost(scanType, 'ON',  p); } // slice cost with ML scaling
 
 function calcCapacity(scannerType, memGBs, numCPUs, cpuMhz, hasHT) {
   // Physical scanners: fixed preset capacity
@@ -872,17 +1004,25 @@ function calcCapacity(scannerType, memGBs, numCPUs, cpuMhz, hasHT) {
 }
 
 function calcMaxJobsPerScanner(capacity, mlScaling, b14, b15) {
+  // A scanner only accepts a whole slice if its capacity covers the slice cost, so round DOWN (0 = capacity too low).
   const divisor = mlScaling === 'ON' ? b15 : b14;
   if (divisor === 0) return 0;
-  return Math.round(capacity / divisor);
+  return Math.floor(capacity / divisor);
 }
 
-function calcSlices(scanType, targetIPs, mlScaling, b14, b15) {
+function calcSliceIPs(scanType, mlScaling, p) {
+  // IPs scanned in parallel within one slice = P x scaling factor (slice COST = this x per-IP cost)
+  const st = scanType.toLowerCase();
+  if (st === 'map' || st === 'was') return 0;
+  return p * (mlScaling === 'ON' ? 3 : 1);
+}
+
+function calcSlices(scanType, targetIPs, mlScaling, p) {
   const st = scanType.toLowerCase();
   if (st === 'map' || st === 'was') return 'N/A';
-  const divisor = mlScaling === 'ON' ? b15 : b14;
-  if (divisor === 0) return 0;
-  return Math.round(targetIPs / divisor);
+  const sliceIPs = calcSliceIPs(scanType, mlScaling, p);
+  if (sliceIPs === 0) return 0;
+  return Math.ceil(targetIPs / sliceIPs); // a partial last slice still needs a whole slice
 }
 
 function calcScannersNeeded(scanType, scanJobs, targetIPs, maxJobsPerScanner, slices) {
@@ -905,15 +1045,301 @@ function calcEstimatedDuration(scanType, scanners, slices, maxJobsPerScanner) {
   // Total parallel slice capacity = scanners × maxJobsPerScanner
   // rounds = how many passes until all slices are covered
   const rounds = Math.ceil(slices / (scanners * maxJobsPerScanner));
-  if (st === 'pci') return { rounds, minMins: rounds * 60, maxMins: rounds * 120 };
-  return { rounds, minMins: rounds * 5, maxMins: rounds * 10 };
+  const rt = getRoundTime(scanType);
+  return { rounds, minMins: rounds * rt.min, maxMins: rounds * rt.max };
+}
+
+function applyScannerConstraints(scanners, isPerimeter, extScanners) {
+  // Concurrent Scans and Maps / Concurrent WAS Scans is already folded into the max-jobs-per-scanner
+  // figure passed to calcScannersNeeded (see effMaxJobs at each call site) — it caps how many slices/jobs
+  // any one scanner can run at once, since every job dispatches one slice to every scanner in the pool.
+  // All that's left here is the Perimeter subscription cap.
+  const requested = scanners;
+  const capped = isPerimeter && typeof scanners === 'number' && scanners > extScanners;
+  return { scanners: capped ? extScanners : scanners, requested, capped };
+}
+
+const fmtMins = mins => formatDuration(mins); // formatDuration is declared below but hoisted
+
+const PLANNER_PRESETS = [
+  { label: 'Small',   cpus: 4, mem: 8  },
+  { label: 'Medium',  cpus: 4, mem: 16 },
+  { label: 'Large',   cpus: 8, mem: 16 },
+  { label: 'XL',      cpus: 8, mem: 32 },
+];
+
+// Builds the Scan Time Planner tables for CSV/XLSX exports from the SAME helpers as the on-screen planner.
+function buildPlannerSections(c) {
+  const st = c.scanType.toLowerCase();
+  if (st === 'map' || st === 'was' || !(c.targetIPs > 0) || typeof c.slices !== 'number' || c.slices <= 0) return [];
+  const isPhysical = c.scannerType.startsWith('Physical');
+  const isPerim    = c.scannerType === 'Perimeter';
+  const rt         = getRoundTime(c.scanType);
+  const roundMins  = rt.mins;
+  const goalMins   = c.timeGoalHours > 0 ? c.timeGoalHours * 60 : null;
+  const maxGoalRounds = goalMins ? Math.max(1, Math.floor(goalMins / roundMins)) : null;
+  const base = { slices: c.slices, mlScaling: c.mlScaling, b14: c.b14, b15: c.b15, concurrentLimit: c.concurrentLimit, roundMins };
+  const sections = [];
+
+  if (goalMins) {
+    const planI = { ...base, maxGoalRounds, scannerCap: Infinity,        poolSize: 0 };
+    const planE = { ...base, maxGoalRounds, scannerCap: c.extScannerCap, poolSize: 0 };
+    const cnt = m => m ? (m.isCapped ? `${m.scanners} (max)` : m.scanners) : 'N/A';
+    const rows = [];
+    const addRow = (label, cpus, mem, mhz, ht) => {
+      const i = calcPlannerRow(calcCapacity(isPhysical ? c.scannerType : 'Virtual-or-Container-Internal', mem, cpus, mhz, ht), planI);
+      const e = isPhysical ? null : calcPlannerRow(calcCapacity('Perimeter', mem, cpus, mhz, ht), planE);
+      rows.push([label, isPhysical ? '—' : cpus, isPhysical ? '—' : mem,
+        i.mjSplit || 'too low', cnt(i.split), cnt(i.one),
+        e ? (e.mjSplit || 'too low') : 'N/A', e ? cnt(e.split) : 'N/A', e ? cnt(e.one) : 'N/A']);
+    };
+    if (!isPhysical) PLANNER_PRESETS.forEach(p => addRow(p.label, p.cpus, p.mem, 2600, false));
+    addRow('Your Config', c.cpus, c.memGBs, c.cpuMhz, c.hasHT);
+    sections.push({
+      title: 'SCAN TIME PLANNER',
+      subtitle: `Goal: ${c.scanType}-scan ${c.targetIPs.toLocaleString()} IPs within ${fmtGoalWindow(c.timeGoalHours)} at P=${c.parallelP}` +
+        (goalMins < roundMins ? ` — goal is shorter than one round (~${roundMins} min); counts shown are for a single round` : ''),
+      header: ['Spec', 'vCPU', 'RAM (GB)', 'Internal Max Jobs', 'Internal Scanners (split into jobs)', 'Internal Scanners (1 job)',
+               'External Max Jobs', 'External Scanners (split into jobs)', 'External Scanners (1 job)'],
+      rows,
+      note: `Split = scan divided into several jobs (each scanner runs up to Max Jobs slices in parallel). 1 job = one large job (one slice per scanner at a time). ~${roundMins} min/round ${roundTimeTag(rt)}. Preset rows: 2600 MHz, HT off. (max) = capped at External Scanners to Use.`,
+    });
+  }
+
+  if (c.poolSize > 0) {
+    const typeLabel = isPerim ? 'External/Perimeter scanner' : 'Internal scanner';
+    const planP = { ...base, maxGoalRounds: null, scannerCap: Infinity, poolSize: c.poolSize };
+    const cur   = calcPlannerRow(calcCapacity(c.scannerType, c.memGBs, c.cpus, c.cpuMhz, c.hasHT), planP);
+    const pct   = (m, cm) => (!m || !cm) ? '—' : `${((m.poolMins - cm.poolMins) / cm.poolMins * 100).toFixed(1)}%`;
+    const rows  = [];
+    const addRow = (label, cpus, mem, mhz, ht, isYour) => {
+      const d = isYour ? cur : calcPlannerRow(calcCapacity(c.scannerType, mem, cpus, mhz, ht), planP);
+      rows.push([label, isPhysical ? '—' : cpus, isPhysical ? '—' : mem, d.mjSplit || 'too low',
+        d.split ? d.split.poolRounds : '—', d.split ? fmtMins(d.split.poolMins) : '—',
+        d.one ? d.one.poolRounds : '—',     d.one ? fmtMins(d.one.poolMins) : '—',
+        isYour ? 'baseline' : pct(d.split, cur.split)]);
+    };
+    if (!isPhysical) PLANNER_PRESETS.filter(p => !isPerim || p.cpus >= 8).forEach(p => addRow(p.label, p.cpus, p.mem, 2600, false, false));
+    addRow('Your Config', c.cpus, c.memGBs, c.cpuMhz, c.hasHT, true);
+    sections.push({
+      title: 'SPEC UPGRADE IMPACT',
+      subtitle: `${typeLabel} — ${c.poolSize} scanner${c.poolSize !== 1 ? 's' : ''}, ${roundMins} min/round ${roundTimeTag(rt)}, ${c.slices} total slices`,
+      header: ['Spec', 'vCPU', 'RAM (GB)', 'Max Jobs/Scanner', 'Rounds (split into jobs)', 'Est. Duration (split into jobs)',
+               'Rounds (1 job)', 'Est. Duration (1 job)', 'vs Your Config (split)'],
+      rows,
+    });
+
+    const poolRows = [];
+    const poolMax = Math.min(Math.max(c.poolSize * 2, 5), 20);
+    for (let p = 1; p <= poolMax; p++) {
+      const s = calcPlannerMode(c.slices, cur.mjSplit, { ...planP, poolSize: p });
+      const o = calcPlannerMode(c.slices, cur.mjHw > 0 ? 1 : 0, { ...planP, poolSize: p });
+      poolRows.push([p === c.poolSize ? `${p} (current)` : p,
+        s ? s.poolRounds : '—', s ? fmtMins(s.poolMins) : '—',
+        o ? o.poolRounds : '—', o ? fmtMins(o.poolMins) : '—',
+        p === c.poolSize ? 'baseline' : pct(s, cur.split)]);
+    }
+    sections.push({
+      title: 'POOL SIZE IMPACT',
+      subtitle: `Spec: ${c.cpus}vCPU / ${c.memGBs} GB${c.hasHT ? ' / HT' : ''} — ${cur.mjSplit || 0} max jobs/scanner`,
+      header: ['Scanner Count', 'Rounds (split into jobs)', 'Est. Duration (split into jobs)', 'Rounds (1 job)', 'Est. Duration (1 job)', 'vs Current Pool (split)'],
+      rows: poolRows,
+    });
+  }
+  return sections;
 }
 
 function formatDuration(mins) {
+  if (mins == null) return '—';
+  mins = Math.round(mins);
   if (mins < 60) return `${mins} min`;
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
+  if (mins < 1440) {
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
+  }
+  const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60);
+  return h === 0 ? `${d} day${d !== 1 ? 's' : ''}` : `${d} day${d !== 1 ? 's' : ''} ${h} hr`;
+}
+
+function fmtDurRange(a, b) {
+  return a === b ? formatDuration(a) : `${formatDuration(a)} – ${formatDuration(b)}`;
+}
+
+// ─────────────────────────────────────────────
+// CUSTOM ROUND TIME (the user's own scan speed) + past-scan calibration
+// ─────────────────────────────────────────────
+const isJobType = t => t === 'MAP' || t === 'WAS';
+const roundTimeTag = rt => rt.custom ? '(your value)' : '(default)';
+
+// Avg Scan Time field can be entered in minutes, hours or days — state.roundTimeOverride is always stored in minutes.
+const ROUND_UNIT_FACTOR = { min: 1, hr: 60, day: 1440 };
+const ROUND_UNIT_BOUNDS = { min: { min: 0.5, max: 1440, step: 0.5 }, hr: { min: 0.01, max: 24, step: 0.01 }, day: { min: 0.001, max: 30, step: 0.001 } };
+const getRoundTimeUnit = () => state.roundTimeUnit || 'min';
+const roundUnitValue = n => Math.round(n * 1000) / 1000;
+
+function setRoundTimeUnit(unit) {
+  state.roundTimeUnit = unit;
+  ['min', 'hr', 'day'].forEach(u => {
+    const btn = document.getElementById(`rtu-${u}`);
+    if (btn) btn.className = u === unit ? 'px-2 py-1.5 bg-blue-600 text-white' : 'px-2 py-1.5 bg-white text-gray-500';
+  });
+  updateRoundTimeField();
+}
+
+function updateRoundTimeField() {
+  const t = state.scanType, def = DEFAULT_ROUND_TIME[t], v = state.roundTimeOverride[t], jobType = isJobType(t);
+  const unit = getRoundTimeUnit(), factor = ROUND_UNIT_FACTOR[unit], bounds = ROUND_UNIT_BOUNDS[unit];
+  const unitWord = { min: 'minutes', hr: 'hours', day: 'days' }[unit];
+  const defTxt = def.min === def.max ? `~${def.mins} min` : `~${def.min}–${def.max} min`;
+  document.getElementById('round-time-label').innerHTML =
+    `${jobType ? `Avg Time per ${t} Job` : 'Avg Scan Time per Host'} <span class="text-xs text-gray-400 font-normal">(optional)</span>`;
+  document.getElementById('round-time-hint').textContent = jobType
+    ? `How long one ${t} job typically takes in your environment, in ${unitWord} (default ${defTxt}).`
+    : `Use this when real scans run slower (or faster) than the defaults (${defTxt} per round for ${t}). Enter how long one host typically takes to finish scanning in your environment, in ${unitWord}. Hosts in a slice are scanned in parallel, so this is the time per round. Don't divide the total scan time by the number of IPs — if you only know the total, use “Work it out from a past scan” below.`;
+  const input = document.getElementById('roundTimeInput');
+  input.min = bounds.min; input.max = bounds.max; input.step = bounds.step;
+  input.placeholder = `default ~${roundUnitValue(def.mins / factor)}`;
+  input.value = v > 0 ? roundUnitValue(v / factor) : '';
+  document.getElementById('round-time-clear').classList.toggle('hidden', !(v > 0));
+  document.getElementById('past-count-label').textContent = jobType ? `${t} jobs run` : 'Alive IPs scanned';
+  toggle('past-jobs-wrap', !jobType);
+  document.getElementById('past-scan-result').innerHTML = '';
+}
+
+function setRoundTimeOverride(v) { // v is always in minutes
+  if (v > 0) state.roundTimeOverride[state.scanType] = v;
+  else delete state.roundTimeOverride[state.scanType];
+  updateRoundTimeField();
+  recalculate();
+}
+
+function onRoundTimeInput() {
+  const raw = parseFloat(document.getElementById('roundTimeInput').value);
+  const v = raw > 0 ? raw * ROUND_UNIT_FACTOR[getRoundTimeUnit()] : 0;
+  if (v > 0) state.roundTimeOverride[state.scanType] = v;
+  else delete state.roundTimeOverride[state.scanType];
+  document.getElementById('round-time-clear').classList.toggle('hidden', !(v > 0));
+  recalculate();
+}
+
+function clearRoundTime() { setRoundTimeOverride(0); }
+
+// Derives the real time per round (IP types) or per job (MAP/WAS) from a scan the customer already ran.
+//   IP types: rounds = ceil(slices / (scanners × slices per scanner)), slices per scanner = min(jobs, hardware max, concurrent limit)
+//   MAP/WAS:  rounds = ceil(jobs / scanners) — one job per scanner at a time
+function calcRoundTimeFromPastScan({ scanType, mlScaling, p, maxJobsHw, concurrentLimit, ips, jobs, scanners, durationMins }) {
+  if (!(scanners > 0) || !(durationMins > 0)) return null;
+  if (isJobType(scanType)) {
+    if (!(jobs > 0)) return null;
+    const rounds = Math.ceil(jobs / scanners);
+    return { rounds, mins: durationMins / rounds };
+  }
+  if (!(ips > 0)) return null;
+  const slices     = calcSlices(scanType, ips, mlScaling, p);
+  const perScanner = Math.min(jobs > 0 ? jobs : 1, maxJobsHw, concurrentLimit > 0 ? concurrentLimit : Infinity);
+  if (!(perScanner > 0)) return { tooLow: true };
+  const rounds = Math.ceil(slices / (scanners * perScanner));
+  return { rounds, slices, perScanner, mins: durationMins / rounds };
+}
+
+function calcPastScan() {
+  const t = state.scanType, jobType = isJobType(t);
+  const num = id => parseFloat(document.getElementById(id)?.value) || 0;
+  const count = num('pastCount'), scanners = num('pastScanners'), jobs = num('pastJobs') || 1;
+  const durationMins = num('pastDurD') * 1440 + num('pastDurH') * 60 + num('pastDurM');
+  const p = parseInt(document.getElementById('parallelScans').value) || 30;
+  const capacity = calcCapacity(document.getElementById('scannerType').value,
+    parseInt(document.getElementById('vmem').value) || 32, parseInt(document.getElementById('vcpus').value) || 4,
+    parseInt(document.getElementById('cpuSpeed').value) || 2600, document.getElementById('hasHT')?.checked ?? false);
+  const r = calcRoundTimeFromPastScan({
+    scanType: t, mlScaling: state.mlScaling, p,
+    maxJobsHw: calcMaxJobsPerScanner(capacity, state.mlScaling, calcB14(t, p), calcB15(t, p)),
+    concurrentLimit: parseInt(document.getElementById('concurrentJobs').value) || 100,
+    ips: count, jobs: jobType ? count : jobs, scanners, durationMins,
+  });
+  const el = document.getElementById('past-scan-result');
+  if (!r) {
+    el.innerHTML = `<p class="text-xs text-amber-700">Fill in the ${jobType ? 'number of jobs' : 'number of IPs'}, scanners used and actual duration.</p>`;
+    return;
+  }
+  if (r.tooLow) {
+    el.innerHTML = `<p class="text-xs text-amber-700">The scanner spec entered above can't hold one slice at this P, so the rounds can't be worked out. Fix the spec or P first.</p>`;
+    return;
+  }
+  const mins = Math.round(r.mins * 10) / 10;
+  const unit = jobType ? 'job' : 'round';
+  const how  = jobType
+    ? `${count.toLocaleString()} jobs ÷ ${scanners} scanner${scanners !== 1 ? 's' : ''}`
+    : `${r.slices.toLocaleString()} slices ÷ (${scanners} scanner${scanners !== 1 ? 's' : ''} × ${r.perScanner} per scanner)`;
+  const assumes = jobType
+    ? 'Assumes each scanner ran one job at a time.'
+    : 'Assumes the past scan used the same P, ML Scaling and scanner spec as entered above.';
+  el.innerHTML = `<div class="text-xs text-gray-600 bg-white border border-gray-200 rounded-lg p-2.5 space-y-2">
+    <p>That scan took about <strong>${r.rounds.toLocaleString()} round${r.rounds !== 1 ? 's' : ''}</strong> (${how}), so about <strong>${mins} min per ${unit}</strong>.</p>
+    <p class="text-gray-400">${assumes}</p>
+    <button type="button" onclick="setRoundTimeOverride(${mins})" class="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-3 py-1.5 transition">Use this value</button>
+  </div>`;
+}
+
+function roundTimeExportRow(scanType) {
+  const rt = getRoundTime(scanType), def = DEFAULT_ROUND_TIME[scanType];
+  const label = isJobType(scanType) ? `Avg Time per ${scanType} Job (min)` : 'Avg Scan Time per Host (min)';
+  const value = rt.custom ? `${rt.mins} (your value)`
+    : `default ~${def.mins}${def.min !== def.max ? ` (trade-off uses ${def.min}–${def.max})` : ''}`;
+  return [label, value, rt.custom ? 'Your own measured time, used for every duration' : 'Built-in estimate; enter your own in the tool if real scans differ'];
+}
+
+// ─────────────────────────────────────────────
+// SHARED PLANNER / TRADEOFF MODEL (used by on-screen tables AND CSV/XLSX exports)
+//   "split" = scan split into several jobs: each job puts one slice on every scanner, so a scanner runs
+//             up to maxJobs slices in parallel (hardware max, capped by Concurrent Scans and Maps).
+//   "one"   = a single large job: each scanner takes ONE slice at a time and the rest queue.
+// ─────────────────────────────────────────────
+function calcPlannerMode(slices, mj, o) {
+  if (!(mj > 0)) return null;
+  const cap        = o.scannerCap ?? Infinity;
+  const raw        = o.maxGoalRounds ? Math.ceil(slices / (o.maxGoalRounds * mj)) : null;
+  const scanners   = raw != null ? Math.min(raw, cap) : null;
+  const rounds     = scanners != null ? Math.ceil(slices / (scanners * mj)) : null;
+  const poolRounds = o.poolSize > 0 ? Math.ceil(slices / (o.poolSize * mj)) : null;
+  return {
+    mj, raw, scanners, isCapped: raw != null && raw > cap,
+    rounds, estMins: rounds != null ? rounds * o.roundMins : null,
+    poolRounds, poolMins: poolRounds != null ? poolRounds * o.roundMins : null,
+    poolOk:    raw != null && o.poolSize > 0 ? o.poolSize >= raw : null,
+    poolDelta: raw != null && o.poolSize > 0 ? raw - o.poolSize : null,
+  };
+}
+
+function calcPlannerRow(capacity, o) {
+  // o: { slices, mlScaling, b14, b15, concurrentLimit, maxGoalRounds, scannerCap, poolSize, roundMins }
+  const mjHw    = calcMaxJobsPerScanner(capacity, o.mlScaling, o.b14, o.b15);
+  const mjSplit = o.concurrentLimit > 0 ? Math.min(mjHw, o.concurrentLimit) : mjHw;
+  return {
+    mjHw, mjSplit,
+    concCapped: o.concurrentLimit > 0 && mjHw > o.concurrentLimit,
+    split: calcPlannerMode(o.slices, mjSplit, o),
+    one:   calcPlannerMode(o.slices, mjHw > 0 ? 1 : 0, o),
+  };
+}
+
+function calcTradeoffRows(slices, currentScanners, effMaxJobs, minPerRound, maxPerRound) {
+  const strategies = [
+    { k: currentScanners,                                 label: 'Fastest',      tag: 'speed first',        icon: '⚡' },
+    { k: Math.max(1, Math.round(currentScanners * 0.75)), label: 'Balanced',     tag: 'good middle ground', icon: '⚖' },
+    { k: Math.max(1, Math.round(currentScanners * 0.5)),  label: 'Economical',   tag: 'fewer scanners',     icon: '💰' },
+    { k: Math.max(1, Math.round(currentScanners * 0.25)), label: 'Minimal pool', tag: 'lowest footprint',   icon: '🐢' },
+  ];
+  const seen = new Set();
+  return strategies.filter(s => !seen.has(s.k) && seen.add(s.k)).map(s => {
+    const rounds  = Math.ceil(slices / (s.k * effMaxJobs));
+    // Min jobs to create: fewest slices/scanner (= jobs) needed to hit `rounds`, never above effMaxJobs.
+    const minJobs = Math.min(effMaxJobs, Math.max(1, Math.ceil(slices / (s.k * rounds))));
+    const rounds1 = Math.ceil(slices / s.k); // one large job: 1 slice per scanner at a time
+    return { ...s, rounds, minJobs, slicesPerRound: s.k * minJobs,
+      minMins: rounds * minPerRound, maxMins: rounds * maxPerRound,
+      rounds1, minMins1: rounds1 * minPerRound, maxMins1: rounds1 * maxPerRound };
+  });
 }
 
 function calcScenario(scanType, mlScaling, scannerType, memGBs, numCPUs, cpuMhz, hasHT, targetIPs, scanJobs, p) {
@@ -921,7 +1347,7 @@ function calcScenario(scanType, mlScaling, scannerType, memGBs, numCPUs, cpuMhz,
   const b15 = calcB15(scanType, p);
   const capacity = calcCapacity(scannerType, memGBs, numCPUs, cpuMhz, hasHT);
   const maxJobs  = calcMaxJobsPerScanner(capacity, mlScaling, b14, b15);
-  const slices   = calcSlices(scanType, targetIPs, mlScaling, b14, b15);
+  const slices   = calcSlices(scanType, targetIPs, mlScaling, p);
   const scanners = calcScannersNeeded(scanType, scanJobs, targetIPs, maxJobs, slices);
   const dur      = calcEstimatedDuration(scanType, scanners, slices, maxJobs);
   return { scanners, dur, slices };
@@ -942,15 +1368,16 @@ function updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, numCPUs, 
   const b15 = calcB15(scanType, currentP);
   const capacity = calcCapacity(scannerType, memGBs, numCPUs, cpuMhz, hasHT);
   const maxJobs  = calcMaxJobsPerScanner(capacity, mlScaling, b14, b15);
-  const slices   = calcSlices(scanType, targetIPs, mlScaling, b14, b15);
+  const slices   = calcSlices(scanType, targetIPs, mlScaling, currentP);
   if (typeof slices !== 'number' || slices <= 0 || maxJobs <= 0) {
     single.classList.remove('hidden-field');
     wrap.classList.add('hidden-field');
     return;
   }
-  // Per-round time range based on scan type
-  const minPerRound = st === 'pci' ? 60 : 5;
-  const maxPerRound = st === 'pci' ? 120 : 10;
+  // Per-round time range: the user's own value when set, else the scan type's default range
+  const rt = getRoundTime(scanType);
+  const minPerRound = rt.min;
+  const maxPerRound = rt.max;
 
   // Effective max jobs/scanner folds in the per-scanner hardware max AND the "Concurrent Scans
   // and Maps" limit (each job dispatches one slice per scanner, so #concurrent jobs = slices/scanner).
@@ -959,7 +1386,9 @@ function updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, numCPUs, 
   const inlineEl = document.getElementById('dur-maxjobs-inline');
   if (inlineEl) inlineEl.textContent = effMaxJobs;
   const burstNote = document.getElementById('tradeoff-burst-note');
-  if (burstNote) burstNote.textContent = `Each row assumes ~${minPerRound}–${maxPerRound} min per burst — based on standard scan profile settings with this scan running alone on the scanner.`;
+  if (burstNote) burstNote.textContent = rt.custom
+    ? `Each row assumes ~${rt.mins} min per burst (your value from Avg Scan Time per Host), with this scan running alone on the scanner.`
+    : `Each row assumes ~${minPerRound}–${maxPerRound} min per burst (default) — based on standard scan profile settings with this scan running alone on the scanner. Enter Avg Scan Time per Host if your scans run slower.`;
   const concNote = document.getElementById('tradeoff-concurrent-note');
   if (concNote) {
     if (concurrentLimit > 0 && maxJobs > concurrentLimit) {
@@ -969,31 +1398,12 @@ function updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, numCPUs, 
       concNote.classList.add('hidden');
     }
   }
-  // Strategy scenarios: Fastest, Balanced, Economical, Minimal
-  const strategies = [
-    { k: currentScanners,                                  label: 'Fastest',      tag: 'speed first',      icon: '⚡' },
-    { k: Math.max(1, Math.round(currentScanners * 0.75)),  label: 'Balanced',     tag: 'good middle ground', icon: '⚖' },
-    { k: Math.max(1, Math.round(currentScanners * 0.5)),   label: 'Economical',   tag: 'fewer scanners',   icon: '💰' },
-    { k: Math.max(1, Math.round(currentScanners * 0.25)),  label: 'Minimal pool', tag: 'lowest footprint', icon: '🐢' },
-  ];
-  // Dedupe by scanner count (avoids duplicate rows when currentScanners is small)
-  const seen = new Set();
-  const unique = strategies.filter(s => {
-    if (seen.has(s.k)) return false;
-    seen.add(s.k);
-    return true;
-  });
-  tbody.innerHTML = unique.map(({ k, label, tag, icon }) => {
-    // effMaxJobs (computed above) already folds in the per-scanner hardware max and the
-    // "Concurrent Scans and Maps" limit. Each job dispatches one slice per scanner.
-    const slicesPerRoundMax = k * effMaxJobs;
-    const rounds = Math.ceil(slices / slicesPerRoundMax);
-    // Min jobs to create: fewest slices/scanner (= jobs) needed to hit `rounds`, never above effMaxJobs.
-    const minJobs = Math.min(effMaxJobs, Math.max(1, Math.ceil(slices / (k * rounds))));
-    const slicesPerRound = k * minJobs; // actual when user creates exactly minJobs
-    const minMins = rounds * minPerRound;
-    const maxMins = rounds * maxPerRound;
-    const durTxt = `${formatDuration(minMins)} – ${formatDuration(maxMins)}`;
+  // Strategy scenarios: Fastest, Balanced, Economical, Minimal (deduped by scanner count).
+  // effMaxJobs already folds in the per-scanner hardware max and the "Concurrent Scans and Maps" limit.
+  const rows = calcTradeoffRows(slices, currentScanners, effMaxJobs, minPerRound, maxPerRound);
+  tbody.innerHTML = rows.map(({ k, label, tag, icon, rounds, minJobs, slicesPerRound, minMins, maxMins, rounds1, minMins1, maxMins1 }) => {
+    const durTxt  = fmtDurRange(minMins, maxMins);
+    const durTxt1 = fmtDurRange(minMins1, maxMins1);
     const isRec = tag === 'recommended';
     const rowClass = isRec ? 'bg-white/10' : '';
     const tagBadge = isRec
@@ -1008,6 +1418,7 @@ function updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, numCPUs, 
       <td class="py-3 text-center text-blue-200 text-xs">${slicesPerRound}</td>
       <td class="py-3 text-center text-blue-200 text-xs">${rounds}</td>
       <td class="py-3 text-center text-white text-xs font-semibold">${durTxt}</td>
+      <td class="py-3 text-center text-blue-200 text-xs">${durTxt1}<span class="block text-[10px] text-blue-200/60">${rounds1} burst${rounds1 !== 1 ? 's' : ''}</span></td>
     </tr>`;
   }).join('');
 
@@ -1018,24 +1429,41 @@ function updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, numCPUs, 
 // ─────────────────────────────────────────────
 // TIME GOAL UNIT HELPERS
 // ─────────────────────────────────────────────
+const TIME_GOAL_UNIT_FACTOR = { min: 1 / 60, hrs: 1, days: 24 }; // -> hours
+
+function getTimeGoalUnit() {
+  if (document.getElementById('tgu-min')?.classList.contains('bg-blue-600')) return 'min';
+  if (document.getElementById('tgu-days')?.classList.contains('bg-blue-600')) return 'days';
+  return 'hrs';
+}
+
 function getTimeGoalHours() {
-  const raw  = parseFloat(document.getElementById('timeGoalHours')?.value) || 0;
-  const unit = document.getElementById('tgu-min')?.classList.contains('bg-blue-600') ? 'min' : 'hrs';
-  return unit === 'min' ? raw / 60 : raw;
+  const raw = parseFloat(document.getElementById('timeGoalHours')?.value) || 0;
+  return raw * TIME_GOAL_UNIT_FACTOR[getTimeGoalUnit()];
+}
+
+// Formats an hours value for display, picking whichever unit reads best (not necessarily the one typed in).
+function fmtGoalWindow(hours) {
+  if (!(hours > 0)) return '—';
+  if (hours < 1) return `${Math.round(hours * 60)} min`;
+  if (hours >= 24) { const d = roundUnitValue(hours / 24); return `${d} day${d !== 1 ? 's' : ''}`; }
+  const h = roundUnitValue(hours);
+  return `${h} hr${h !== 1 ? 's' : ''}`;
 }
 
 function setTimeGoalUnit(unit) {
-  const input  = document.getElementById('timeGoalHours');
-  const btnHrs = document.getElementById('tgu-hrs');
-  const btnMin = document.getElementById('tgu-min');
+  const input = document.getElementById('timeGoalHours');
+  ['hrs', 'min', 'days'].forEach(u => {
+    const btn = document.getElementById(`tgu-${u}`);
+    if (btn) btn.className = u === unit ? 'px-2 py-1.5 bg-blue-600 text-white' : 'px-2 py-1.5 bg-white text-gray-500';
+  });
   if (unit === 'min') {
-    btnMin.className = 'px-2.5 py-1.5 bg-blue-600 text-white';
-    btnHrs.className = 'px-2.5 py-1.5 bg-white text-gray-500';
     input.placeholder = 'e.g. 60';
     input.step = '1'; input.min = '1'; input.max = '9999';
+  } else if (unit === 'days') {
+    input.placeholder = 'e.g. 5';
+    input.step = '0.5'; input.min = '0.5'; input.max = '365';
   } else {
-    btnHrs.className = 'px-2.5 py-1.5 bg-blue-600 text-white';
-    btnMin.className = 'px-2.5 py-1.5 bg-white text-gray-500';
     input.placeholder = 'e.g. 10';
     input.step = '0.5'; input.min = '1'; input.max = '168';
   }
@@ -1045,6 +1473,62 @@ function setTimeGoalUnit(unit) {
 // ─────────────────────────────────────────────
 // SCAN TIME GOAL PLANNER
 // ─────────────────────────────────────────────
+let plannerView = 'both';
+function setPlannerView(v) { plannerView = v; recalculate(); }
+
+function renderPlannerViewToggle(show, view) {
+  const el = document.getElementById('planner-view-toggle');
+  if (!el) return;
+  if (!show) { el.innerHTML = ''; return; }
+  const opts = [['both', 'Both'], ['split', 'Split into jobs'], ['one', 'Single job']];
+  const desc = {
+    both:  'Showing both cases: the alive IPs split into several jobs, and the whole alive-IP list left as one job (shown as “1 job”).',
+    split: 'Split into jobs: the alive IPs are divided into several jobs, so each scanner runs up to Max Jobs slices in parallel.',
+    one:   'Single job: the whole alive-IP list is ONE job. Each scanner takes one slice at a time and the rest queue, so Max Jobs does not apply and a bigger spec does not speed it up.',
+  }[view];
+  el.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-1">
+      <span class="text-[10px] uppercase tracking-wider text-blue-200/60 font-semibold">View</span>
+      <div class="inline-flex rounded-lg overflow-hidden border border-blue-300/30 text-xs font-medium">
+        ${opts.map(([k, l]) => `<button type="button" onclick="setPlannerView('${k}')" class="px-3 py-1 transition ${view === k ? 'bg-blue-600 text-white' : 'bg-white/10 text-blue-100 hover:bg-white/20'}">${l}</button>`).join('')}
+      </div>
+    </div>
+    <p class="text-[11px] text-blue-200/70 mb-3">${desc}</p>`;
+}
+
+let plannerHintShown = false;
+function setPlannerInputHint(on) {
+  // One-time pulse on the planner input boxes the first time the planner is waiting for input
+  if (!on || plannerHintShown) return;
+  plannerHintShown = true;
+  ['field-time-goal', 'field-pool-size', 'field-scan-speed'].forEach(id => {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.classList.add('attention-pulse');
+    setTimeout(() => box.classList.remove('attention-pulse'), 2800);
+  });
+}
+
+function showPlannerEmpty(subtitle, tableHtml, msgHtml, hint) {
+  renderPlannerViewToggle(false);
+  document.getElementById('time-goal-subtitle').textContent = subtitle;
+  document.getElementById('time-planner-table').innerHTML = tableHtml;
+  document.getElementById('time-planner-recs').innerHTML = msgHtml;
+  document.getElementById('card-time-goal').classList.remove('hidden-field');
+  setPlannerInputHint(hint);
+}
+
+function focusPlannerInput(id) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const box = input.closest('.rounded-xl') || input;
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  input.focus({ preventScroll: true });
+  box.classList.remove('attention-pulse');
+  void box.offsetWidth;
+  box.classList.add('attention-pulse');
+  setTimeout(() => box.classList.remove('attention-pulse'), 2800);
+}
+
 function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoalHours, parallelP, cpus, memGBs, cpuMhz, hasHT) {
   const card = document.getElementById('card-time-goal');
   const st = scanType.toLowerCase();
@@ -1057,15 +1541,20 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
   const isJobBased = st === 'was' || st === 'map';
   const effectiveTargets = isJobBased ? scanJobsVal : targetIPs;
 
-  if (effectiveTargets <= 0 || (!needsTimeGoal && !hasDurationInputs)) {
-    card.classList.add('hidden-field');
+  if (effectiveTargets <= 0) {
+    showPlannerEmpty('Waiting for input', '',
+      `<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-3">📋 Enter the number of ${isJobBased ? scanType + ' jobs' : 'alive target IPs'} to get started. Then set a <strong class="text-white">Desired Scan Duration</strong> and/or your <strong class="text-white">Scanner Pool Size</strong> to see scanner-count and duration recommendations here.</p>`, false);
     return;
   }
 
   const b14    = calcB14(scanType, parallelP);
   const b15    = calcB15(scanType, parallelP);
-  const slices = isJobBased ? scanJobsVal : calcSlices(scanType, targetIPs, mlScaling, b14, b15);
-  if (!slices || slices <= 0) { card.classList.add('hidden-field'); return; }
+  const slices = isJobBased ? scanJobsVal : calcSlices(scanType, targetIPs, mlScaling, parallelP);
+  if (!slices || slices <= 0) {
+    showPlannerEmpty('Waiting for input', '',
+      `<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚠️ Not enough input to size this scan yet — check the target count and Parallel Host Scans (P).</p>`, false);
+    return;
+  }
 
   const isPerim       = scannerType === 'Perimeter';
   const isPhysical    = scannerType.startsWith('Physical');
@@ -1075,8 +1564,8 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
 
   // "Concurrent Scans and Maps" caps how many jobs run at once; each job dispatches one slice per
   // scanner, so it also caps the effective max jobs (slices) a single scanner can run in parallel.
-  const concurrentLimit = (isWas ? parseInt(document.getElementById('concurrentWAS')?.value)
-                                 : parseInt(document.getElementById('concurrentJobs')?.value)) || 0;
+  const concurrentLimit = isWas ? (parseInt(document.getElementById('concurrentWAS')?.value) || 10)
+                                : (parseInt(document.getElementById('concurrentJobs')?.value) || 100);
 
   // Physical appliances have FIXED capacity — vCPU/RAM inputs don't apply to them.
   const physCap     = isPhysical ? calcCapacity(capKey, memGBs, cpus, cpuMhz, hasHT) : null;
@@ -1085,73 +1574,135 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
   const specLabelSp = isPhysical ? `${physModel}, ${physCap?.toLocaleString()} cap units` : `${cpus}vCPU / ${memGBs}GB`;
 
   const presets = [
-    { label: 'Minimal', cpus: 2, mem: 4  },
     { label: 'Small',   cpus: 4, mem: 8  },
     { label: 'Medium',  cpus: 4, mem: 16 },
     { label: 'Large',   cpus: 8, mem: 16 },
     { label: 'XL',      cpus: 8, mem: 32 },
   ].filter(p => !isPhysical && (!isPerim || p.cpus >= 8));
 
-  const defaultRoundMins = st === 'pci' ? 60 : (st === 'map' ? 25 : (isWas ? 10 : 7.5));
+  const roundTime        = getRoundTime(scanType);
+  const defaultRoundMins = roundTime.mins; // the user's own value when set, else the scan type's default
+  const roundTag         = roundTimeTag(roundTime);
   const roundUnit        = isJobBased ? 'min/job' : 'min/round';
   const sliceLabel       = st === 'was' ? 'WAS jobs' : (st === 'map' ? 'MAP jobs' : 'total slices');
-  const rawGoalVal = parseFloat(document.getElementById('timeGoalHours')?.value) || 0;
-  const goalIsMin  = document.getElementById('tgu-min')?.classList.contains('bg-blue-600');
-  const goalDisplay = rawGoalVal ? (goalIsMin ? `${rawGoalVal}m` : `${rawGoalVal}h`) : '—';
-  const maxGoalRounds    = needsTimeGoal ? Math.max(1, Math.floor((timeGoalHours * 60) / defaultRoundMins)) : null;
-  const goalMins           = needsTimeGoal ? timeGoalHours * 60 : null;
+  const goalDisplay = fmtGoalWindow(timeGoalHours);
+  const goalMins         = needsTimeGoal ? timeGoalHours * 60 : null;
+  const maxGoalRounds    = needsTimeGoal ? Math.max(1, Math.floor(goalMins / defaultRoundMins)) : null;
+  // Goal shorter than a single round can never be met — we show the best case (1 round) instead.
+  const goalTooShort     = needsTimeGoal && goalMins < defaultRoundMins;
 
-  function fmtDur(mins) {
-    if (mins == null) return '—';
-    const h = Math.floor(mins / 60), m = Math.round(mins % 60);
-    return h > 0 ? (m > 0 ? `${h} hr ${m} min` : `${h} hr`) : `${m} min`;
+  const fmtDur = formatDuration;
+
+  // Shared model (same helpers feed the CSV/XLSX exports):
+  //   split = scan divided into several jobs -> each scanner runs up to Max Jobs slices in parallel
+  //   one   = one large job -> each scanner takes ONE slice at a time, the rest queue
+  const plan = { slices, mlScaling, b14, b15, concurrentLimit, maxGoalRounds,
+                 scannerCap: extScannerCap, poolSize, roundMins: defaultRoundMins };
+  const rowCalc = (numCpus, memGB, mhz, ht) => calcPlannerRow(calcCapacity(capKey, memGB, numCpus, mhz, ht), plan);
+
+  // MAP/WAS are job-based (no slice splitting) — a single set of numbers is shown for them.
+  const dualMode = !isJobBased;
+  const view = dualMode ? plannerView : 'split';
+  const dash = '<span class="text-white/30 text-xs">—</span>';
+  const lineTag = t => `<span class="inline-block w-9 text-left text-[9px] uppercase tracking-wide text-blue-200/50">${t}</span>`;
+  const dualCell = (a, b) => !dualMode || view === 'split' ? a : view === 'one' ? b
+    : `<div class="space-y-1 leading-tight"><div class="whitespace-nowrap">${lineTag('split')}${a}</div><div class="whitespace-nowrap">${lineTag('1 job')}${b}</div></div>`;
+  const tooLowCell = '<span class="text-red-300 text-[10px] font-semibold" title="Scanner capacity is below the cost of a single slice at this P">too low</span>';
+  const maxJobsHeader = view === 'one' ? 'Slices / scanner' : 'Max Jobs';
+  const maxJobsCell = d => d.mjHw <= 0 ? tooLowCell
+    : view === 'one' ? '1'
+    : `${d.mjSplit}${d.concCapped ? '<span class="text-[9px] ml-0.5 text-amber-300/80" title="Capped by Concurrent Scans and Maps">cap</span>' : ''}`;
+
+  // Info note: "what if my whole alive-IP list is ONE job?" (VM/PC/PCI). Every spec that fits a slice behaves the same.
+  const singleJobInfo = () => {
+    if (!dualMode) return '';
+    const fit = [...presets.map(p => rowCalc(p.cpus, p.mem, 2600, false)), rowCalc(cpus, memGBs, cpuMhz, hasHT)].filter(r => r.one);
+    if (!fit.length) return '';
+    const sliceIPs = calcSliceIPs(scanType, mlScaling, parallelP);
+    const ref = fit[0].one, yo = rowCalc(cpus, memGBs, cpuMhz, hasHT).one;
+    const goalTxt = needsTimeGoal
+      ? ` To finish within <strong class="text-white">${fmtGoalWindow(timeGoalHours)}</strong>${goalTooShort ? ' (best case, a single round)' : ''} you need <strong class="text-white">${ref.raw.toLocaleString()}</strong> scanner${ref.raw !== 1 ? 's' : ''}${ref.isCapped ? ` — more than your External Scanners limit (${extScannerCap})` : ''}.` : '';
+    const poolTxt = poolSize > 0 && yo
+      ? ` With your <strong class="text-white">${poolSize}</strong> scanner${poolSize !== 1 ? 's' : ''} it would take about <strong class="text-white">${fmtDur(yo.poolMins)}</strong> (${yo.poolRounds.toLocaleString()} round${yo.poolRounds !== 1 ? 's' : ''}).` : '';
+    return `<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-2">ℹ️ <strong class="text-white">If your whole list of ${targetIPs.toLocaleString()} alive IPs is one job:</strong> it is cut into <strong class="text-white">${slices.toLocaleString()}</strong> slices of up to ${sliceIPs.toLocaleString()} IPs, and each scanner takes <strong>one slice at a time</strong> — the rest queue even if the scanner has spare capacity. Rounds = ${slices.toLocaleString()} ÷ scanners (rounded up).${goalTxt}${poolTxt} Spec size does not change this as long as it can hold one slice (cost ${calcSliceCost(scanType, mlScaling, parallelP).toLocaleString()}); splitting the list into several jobs is what lets a scanner run more slices at once.</p>`;
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // EMPTY STATE — nothing entered yet: show the specs and a prompt, instead of hiding the planner
+  // ══════════════════════════════════════════════════════════════════════════
+  if (!needsTimeGoal && !hasDurationInputs) {
+    const ghost = t => `<span class="text-white/35 text-[11px] italic">${t}</span>`;
+    const thP = `<tr class="border-b border-gray-400/30 text-blue-200/60">
+      <th class="text-left text-xs font-semibold uppercase tracking-wider pb-2 pr-2">Spec</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">vCPU</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">RAM</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Max Jobs</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2 text-blue-300">Scanners Needed</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Est. Duration</th>
+    </tr>`;
+    const previewRow = (label, numCpus, memGB, mhz, ht, isYour) => {
+      const d = rowCalc(numCpus, memGB, mhz, ht);
+      const lbl = isYour ? `${label}<span class="text-[10px] font-normal text-blue-300 ml-1">${specLabel}</span>` : label;
+      return `<tr ${isYour ? 'class="bg-gray-400/30"' : ''}>
+        <td class="py-2.5 pr-2 text-white text-xs font-semibold whitespace-nowrap">${lbl}</td>
+        <td class="py-2.5 text-center text-xs text-blue-200/70">${isPhysical ? '—' : numCpus}</td>
+        <td class="py-2.5 text-center text-xs text-blue-200/70">${isPhysical ? '—' : memGB + ' GB'}</td>
+        <td class="py-2.5 text-center text-xs text-blue-200 font-medium">${maxJobsCell(d)}</td>
+        <td class="py-2.5 text-center">${ghost('enter a duration')}</td>
+        <td class="py-2.5 text-center">${ghost('enter duration or pool')}</td>
+      </tr>`;
+    };
+    let tbodyP = '';
+    presets.forEach(p => { tbodyP += previewRow(p.label, p.cpus, p.mem, 2600, false, false); });
+    tbodyP += previewRow('Your Config', cpus, memGBs, cpuMhz, hasHT, true);
+    const btn = 'text-xs font-semibold rounded-lg px-3 py-1.5 transition';
+    showPlannerEmpty(
+      `${typeLabel} · ${slices.toLocaleString()} ${sliceLabel} · waiting for your input`,
+      `<table class="w-full text-sm"><thead>${thP}</thead><tbody class="divide-y divide-gray-400/25">${tbodyP}</tbody></table>`,
+      `<div class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-4 py-3">
+        <p class="font-semibold text-white mb-1">📋 Fill in one of these to unlock sizing recommendations</p>
+        <p class="mb-2 text-blue-100/90">Enter a <strong class="text-white">Desired Scan Duration</strong> to see how many scanners each spec needs to finish in your window, and/or your <strong class="text-white">Scanner Pool Size</strong> to see how long the scan takes with the scanners you already have.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="focusPlannerInput('timeGoalHours')" class="${btn} bg-blue-600 hover:bg-blue-500 text-white">Set Desired Scan Duration</button>
+          <button type="button" onclick="focusPlannerInput('poolSizeInput')" class="${btn} border border-blue-300/60 text-blue-100 hover:bg-white/10">Enter Scanner Pool Size</button>
+        </div>
+      </div>`, true);
+    return;
   }
+
+  setPlannerInputHint(false);
 
   // ══════════════════════════════════════════════════════════════════════════
   // MODE A — TIME GOAL SET: "How many scanners / what size do I need?"
   // ══════════════════════════════════════════════════════════════════════════
   if (needsTimeGoal) {
-    function calcSizingRow(numCpus, memGB, mhz, ht) {
-      const cap  = calcCapacity(capKey, memGB, numCpus, mhz, ht);
-      const mjHw = calcMaxJobsPerScanner(cap, mlScaling, b14, b15);
-      const mj   = concurrentLimit > 0 ? Math.min(mjHw, concurrentLimit) : mjHw;
-      const raw  = mj > 0 ? Math.ceil(slices / (maxGoalRounds * mj)) : null;
-      const goal = raw != null ? Math.min(raw, extScannerCap) : null;
-      const cap_ = raw != null && raw > extScannerCap;
-      const est  = goal != null && mj > 0
-        ? Math.ceil(slices / (goal * mj)) * defaultRoundMins : null;
-      const poolOk    = poolSize > 0 && goal != null ? poolSize >= goal : null;
-      const poolDelta = poolSize > 0 && goal != null ? goal - poolSize : null;
-      return { mj, goalScanners: goal, isCapped: cap_, estMins: est, poolOk, poolDelta, concCapped: concurrentLimit > 0 && mjHw > concurrentLimit };
-    }
-
     const showPoolCol = poolSize > 0;
 
     function countPill(n, isCapped) {
-      if (n == null) return '<span class="text-white/30 text-xs">—</span>';
+      if (n == null) return dash;
       const cls = n <= 3 ? 'bg-green-100 text-green-700' : n <= 8 ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700';
       const cap = isCapped ? '<span class="text-[9px] ml-0.5 opacity-60">max</span>' : '';
-      return `<span class="inline-block rounded-md px-2 py-0.5 text-xs font-bold ${cls}">${n}${cap}</span>`;
+      return `<span class="inline-block rounded-md px-2 py-0.5 text-xs font-bold ${cls}">${n.toLocaleString()}${cap}</span>`;
     }
 
-    function poolCell(ok, delta) {
-      if (ok === null) return '<span class="text-white/30 text-xs">—</span>';
-      if (ok) return '<span class="text-green-400 text-xs font-semibold">✓ enough</span>';
-      return `<span class="text-red-400 text-xs font-semibold">+${delta} needed</span>`;
-    }
+    const timeHtml = mins => mins == null ? dash
+      : `<span class="${mins <= goalMins ? 'text-green-400' : 'text-red-400'} font-semibold text-xs">${fmtDur(mins)}</span>`;
+    const poolHtml = m => !m ? dash
+      : timeHtml(m.poolMins) + (m.poolOk ? ' <span class="text-green-400 text-[10px] font-bold" title="Your pool is enough for the goal">✓</span>'
+                                          : ` <span class="text-red-400 text-[10px] font-bold" title="More scanners needed to meet the goal">+${m.poolDelta}</span>`);
 
     let th = `<tr class="border-b border-gray-400/30 text-blue-200/60">
       <th class="text-left text-xs font-semibold uppercase tracking-wider pb-2 pr-2">Spec</th>
       <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">vCPU</th>
       <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">RAM</th>
-      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Max Jobs</th>
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">${maxJobsHeader}</th>
       <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2 text-blue-300">Scanners Needed<br><span class="text-[10px] font-normal normal-case tracking-normal">for ${goalDisplay} goal</span></th>
-      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Est. Duration</th>`;
-    if (showPoolCol) th += `\n      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Your Pool<br><span class="text-[10px] font-normal normal-case tracking-normal">(${poolSize} ${typeLabel}s)</span></th>`;
+      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Est. Duration<br><span class="text-[10px] font-normal normal-case tracking-normal">at needed scanners</span></th>`;
+    if (showPoolCol) th += `\n      <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Your Pool<br><span class="text-[10px] font-normal normal-case tracking-normal">${poolSize} ${typeLabel}${poolSize !== 1 ? 's' : ''}<br>time · ✓ enough / +N short</span></th>`;
     th += `\n    </tr>`;
 
     function buildRow(label, numCpus, memGB, mhz, ht, isYour) {
-      const d   = calcSizingRow(numCpus, memGB, mhz, ht);
+      const d   = rowCalc(numCpus, memGB, mhz, ht);
       const bg  = isYour ? 'class="bg-gray-400/30"' : '';
       const nc  = isYour ? 'text-white font-bold' : 'text-white';
       const sc  = isYour ? 'text-blue-200' : 'text-blue-200/70';
@@ -1159,27 +1710,14 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
       const lbl = isYour
         ? `${label}<span class="text-[10px] font-normal text-blue-300 ml-1">${specLabel}</span>`
         : label;
-      // Est. duration: preset rows show the time at the needed scanner count;
-      // the user's own row shows the REAL time with their ACTUAL pool size.
-      let rowEstMins = d.estMins;
-      let estNote = '';
-      if (isYour && poolSize > 0 && d.mj > 0) {
-        rowEstMins = Math.ceil(slices / (poolSize * d.mj)) * defaultRoundMins;
-        estNote = `<span class="block text-[10px] font-medium text-blue-100 normal-case tracking-normal">with your ${poolSize} scanner${poolSize !== 1 ? 's' : ''}</span>`;
-      }
-      const timeColor = rowEstMins != null
-        ? (rowEstMins <= goalMins ? 'text-green-400 font-semibold' : 'text-red-400 font-semibold') : '';
-      const timeSpan = rowEstMins
-        ? `<span class="${timeColor}">${fmtDur(rowEstMins)}</span>${estNote}`
-        : '<span class="text-white/30 text-xs">—</span>';
       let cells = `
         <td class="py-2.5 pr-2 ${nc} text-xs font-semibold whitespace-nowrap">${lbl}</td>
         <td class="py-2.5 text-center text-xs ${sc}">${isPhysical ? '—' : numCpus}</td>
         <td class="py-2.5 text-center text-xs ${sc}">${isPhysical ? '—' : memGB + ' GB'}</td>
-        <td class="py-2.5 text-center text-xs ${vc} font-medium">${d.mj || '—'}</td>
-        <td class="py-2.5 text-center">${countPill(d.goalScanners, d.isCapped)}</td>
-        <td class="py-2.5 text-center">${timeSpan}</td>`;
-      if (showPoolCol) cells += `\n        <td class="py-2.5 text-center">${poolCell(d.poolOk, d.poolDelta)}</td>`;
+        <td class="py-2.5 text-center text-xs ${vc} font-medium">${maxJobsCell(d)}</td>
+        <td class="py-2.5 text-center">${dualCell(countPill(d.split?.scanners, d.split?.isCapped), countPill(d.one?.scanners, d.one?.isCapped))}</td>
+        <td class="py-2.5 text-center">${dualCell(timeHtml(d.split?.estMins ?? null), timeHtml(d.one?.estMins ?? null))}</td>`;
+      if (showPoolCol) cells += `\n        <td class="py-2.5 text-center">${dualCell(poolHtml(d.split), poolHtml(d.one))}</td>`;
       return `<tr ${bg}>${cells}</tr>`;
     }
 
@@ -1190,59 +1728,103 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
     document.getElementById('time-planner-table').innerHTML =
       `<table class="w-full text-sm"><thead>${th}</thead><tbody class="divide-y divide-gray-400/25">${tbody}</tbody></table>`;
 
+    renderPlannerViewToggle(dualMode, view);
+
     // Subtitle
     document.getElementById('time-goal-subtitle').textContent =
-      `${typeLabel} · ${slices.toLocaleString()} ${sliceLabel} · ~${defaultRoundMins} ${roundUnit} est.`;
+      `${typeLabel} · ${slices.toLocaleString()} ${sliceLabel} · ~${defaultRoundMins} ${roundUnit} ${roundTag}`;
 
     // ── Recommendations ────────────────────────────────────────────────────
     const recs = [];
-    const allPresets = presets.map(p => ({ label: p.label, cpus: p.cpus, mem: p.mem, ...calcSizingRow(p.cpus, p.mem, 2600, false) }));
-    const yourRow    = { label: 'Your Config', cpus, mem: memGBs, ...calcSizingRow(cpus, memGBs, cpuMhz, hasHT) };
+    const allPresets = presets.map(p => ({ label: p.label, cpus: p.cpus, mem: p.mem, ...rowCalc(p.cpus, p.mem, 2600, false) }));
+    const yourRow    = { label: 'Your Config', cpus, mem: memGBs, ...rowCalc(cpus, memGBs, cpuMhz, hasHT) };
+    const meetsGoal  = m => m && !m.isCapped && m.estMins <= goalMins;
+    const jobsFor    = m => Math.min(m.mj, Math.max(1, Math.ceil(slices / (m.scanners * m.rounds))));
+    const plural     = (n, w) => `${n} ${w}${n !== 1 ? 's' : ''}`;
+    const tip = (cls, body) => `<p class="text-xs ${cls} rounded-lg px-3 py-2">${body}</p>`;
+    const okCls   = 'text-green-300 bg-green-900/40 border border-green-500/40';
+    const warnCls = 'text-amber-300 bg-amber-900/40 border border-amber-500/40';
 
-    // Best option: fewest scanners (not capped)
-    const feasible = [...allPresets, yourRow].filter(r => r.goalScanners != null && !r.isCapped);
+    if (goalTooShort) {
+      recs.push(tip(warnCls, `⚠️ Your <strong>${goalDisplay}</strong> goal is shorter than a single round (~${defaultRoundMins} ${roundUnit}), so it can't be met. The table shows the fewest scanners for a <strong>single round</strong> — the fastest this scan can finish (~${fmtDur(defaultRoundMins)}). Raise the goal or split the target list into smaller scans.`));
+    }
+
+    const pk = view === 'one' ? 'one' : 'split';
+    const sliceCostNow = calcSliceCost(scanType, mlScaling, parallelP);
+
+    // Best option: fewest scanners that actually meets the goal (smallest spec wins ties)
+    const feasible = [...allPresets, yourRow].filter(r => meetsGoal(r[pk]));
     if (feasible.length > 0) {
-      const best = feasible.reduce((a, b) => a.goalScanners <= b.goalScanners ? a : b);
-      recs.push(`<p class="text-xs text-green-300 bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2">✅ <strong>Recommended: ${best.label}</strong> (${isPhysical ? specLabelSp : best.cpus + 'vCPU / ' + best.mem + 'GB'}) — <strong>${best.goalScanners} ${typeLabel}${best.goalScanners !== 1 ? 's' : ''}</strong> to complete within your ${timeGoalHours}h window${best.estMins != null ? ', est. ' + fmtDur(best.estMins) : ''}.</p>`);
+      const best = feasible.reduce((a, b) => a[pk].scanners <= b[pk].scanners ? a : b);
+      const bm = best[pk];
+      const specTxt = isPhysical ? specLabelSp : best.cpus + 'vCPU / ' + best.mem + 'GB';
+      if (dualMode && pk === 'one') {
+        recs.push(tip(okCls, `✅ <strong>Recommended: ${best.label}</strong> (${specTxt}) — <strong>${plural(bm.scanners, typeLabel)}</strong> to complete within your ${fmtGoalWindow(timeGoalHours)} window as <strong>one job</strong>, est. ${fmtDur(bm.estMins)}. With a single job each scanner runs one slice at a time, so any spec that can hold one slice (cost ${sliceCostNow.toLocaleString()}) gives the same count — larger specs only help if you split the scan into several jobs.`));
+      } else {
+        const oneTxt = meetsGoal(best.one)
+          ? ` As one large job (1 slice per scanner at a time) it needs <strong>${best.one.scanners.toLocaleString()}</strong>.` : '';
+        recs.push(tip(okCls, `✅ <strong>Recommended: ${best.label}</strong> (${specTxt}) — <strong>${plural(bm.scanners, typeLabel)}</strong> to complete within your ${fmtGoalWindow(timeGoalHours)} window${isJobBased ? '' : ` when the scan is split into ${plural(jobsFor(bm), 'job')}`}, est. ${fmtDur(bm.estMins)}.${isJobBased ? '' : oneTxt}`));
+      }
+    } else if (!goalTooShort && [...allPresets, yourRow].some(r => r[pk]?.isCapped)) {
+      recs.push(tip(warnCls, `⚠️ No spec can meet the ${fmtGoalWindow(timeGoalHours)} goal within your <strong>External Scanners to Use</strong> limit (${extScannerCap}). Raise the limit, relax the goal, or <strong>split the target list</strong> into smaller scans.`));
     }
 
     // Concurrency cap note: when the limit throttles per-scanner jobs below hardware capability,
     // larger specs stop reducing time — only raising the limit (or adding scanners) helps.
-    if ([...allPresets, yourRow].some(r => r.concCapped)) {
-      recs.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚙️ <strong>Concurrent Scans and Maps = ${concurrentLimit}</strong> caps each scanner at <strong>${concurrentLimit} job${concurrentLimit !== 1 ? 's' : ''}/round</strong> — below what larger specs could run. Bigger specs won't cut time further until you raise this limit (or add scanners).</p>`);
+    if (view !== 'one' && [...allPresets, yourRow].some(r => r.concCapped)) {
+      recs.push(tip(warnCls, `⚙️ <strong>Concurrent Scans and Maps = ${concurrentLimit}</strong> caps each scanner at <strong>${plural(concurrentLimit, 'job')}/round</strong> — below what larger specs could run. Bigger specs won't cut time further until you raise this limit (or add scanners).`));
+    }
+
+    // Spec too small to accept even one slice
+    const tooLow = [...allPresets.filter(r => r.mjHw === 0).map(r => r.label), ...(yourRow.mjHw === 0 ? ['Your Config'] : [])];
+    if (tooLow.length && !isPhysical) {
+      recs.push(tip(warnCls, `⚠️ <strong>${tooLow.join(', ')}</strong> ${tooLow.length === 1 ? 'has' : 'have'} less capacity than the cost of one slice at P=${parallelP}${mlScaling === 'ON' ? ' (ML Scaling ON)' : ''}, so ${tooLow.length === 1 ? 'it' : 'they'} can't accept a slice. Use a larger spec or lower P.`));
     }
 
     // If existing pool is set: assess against the user's CURRENT spec, then give options.
     if (poolSize > 0) {
-      const poolLabel    = `${poolSize} ${typeLabel}${poolSize !== 1 ? 's' : ''}`;
+      const poolLabel    = plural(poolSize, typeLabel);
       const yourSpecTxt  = specLabelSp;
-      const yourNeeded   = yourRow.goalScanners;            // scanners needed at the user's current spec
-      const minSpecForPool = allPresets.find(r => r.poolOk === true); // smallest spec where existing pool count is enough
+      const ys = yourRow[pk], yo = yourRow.one;
+      const minSpecForPool = pk === 'split' ? allPresets.find(r => r.split?.poolOk === true) : null; // smallest spec where existing pool count is enough
 
-      if (yourNeeded != null && poolSize >= yourNeeded) {
-        // Current spec + pool already meet the goal
-        recs.push(`<p class="text-xs text-green-300 bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2">✅ Your current spec (${yourSpecTxt}) with <strong>${poolLabel}</strong> already meets the ${timeGoalHours}h goal — no changes needed.</p>`);
-      } else if (yourNeeded != null) {
-        // Short at current spec — spell out how short, then give clear options
-        const moreNeeded = yourNeeded - poolSize;
-        const opts = [`<strong>add ${moreNeeded} more ${typeLabel}${moreNeeded !== 1 ? 's' : ''}</strong> at your current spec (${yourNeeded} total)`];
-        if (minSpecForPool) opts.push(`upgrade your ${poolLabel} to <strong>${minSpecForPool.label}</strong> spec (${minSpecForPool.cpus}vCPU / ${minSpecForPool.mem}GB) or better`);
-        opts.push(`<strong>split the target list</strong> into smaller scans to fit your time window`);
-        recs.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚠️ With your current spec (${yourSpecTxt}), your pool of <strong>${poolLabel}</strong> is <strong>${moreNeeded} short</strong> of the ${timeGoalHours}h goal. To meet it, choose one: ${opts.join('; ')}.</p>`);
+      if (!ys) {
+        recs.push(tip(warnCls, `⚠️ Scanner capacity at your current spec (${yourSpecTxt}) is too low for this scan. Increase CPU/RAM, lower P, or <strong>split the target list</strong> into smaller scans.`));
+      } else if (ys.poolOk) {
+        const oneNote = (isJobBased || pk === 'one') ? '' : (yo?.poolOk
+          ? ' This holds even as one large job.'
+          : ` As <strong>one large job</strong> (1 slice per scanner at a time) you would need <strong>${yo?.raw?.toLocaleString() ?? '—'}</strong> scanners — <strong>split the scan into ~${jobsFor({ ...ys, scanners: poolSize, rounds: ys.poolRounds })} jobs</strong> to hit the goal with this pool.`);
+        const how = isJobBased ? ' — no changes needed' : pk === 'one' ? ' as one job' : ' when the scan is split into jobs';
+        recs.push(tip(okCls, `✅ Your current spec (${yourSpecTxt}) with <strong>${poolLabel}</strong> meets the ${fmtGoalWindow(timeGoalHours)} goal${how}.${oneNote}`));
       } else {
-        // Capacity too low to compute (mj = 0)
-        recs.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚠️ Scanner capacity at your current spec (${yourSpecTxt}) is too low for this scan. Increase CPU/RAM, or <strong>split the target list</strong> into smaller scans.</p>`);
+        // Short at current spec — spell out how short, then give clear options
+        const moreNeeded = ys.poolDelta;
+        const opts = [`<strong>add ${plural(moreNeeded, 'more ' + typeLabel)}</strong> at your current spec (${ys.raw.toLocaleString()} total)`];
+        if (minSpecForPool) opts.push(`upgrade your ${poolLabel} to <strong>${minSpecForPool.label}</strong> spec (${minSpecForPool.cpus}vCPU / ${minSpecForPool.mem}GB) or better`);
+        if (pk === 'one' && yourRow.split?.poolOk) opts.push(`<strong>split the scan into ~${jobsFor({ ...yourRow.split, scanners: poolSize, rounds: yourRow.split.poolRounds })} jobs</strong> instead of one — your pool then meets the goal`);
+        opts.push(`<strong>split the target list</strong> into smaller scans to fit your time window`);
+        recs.push(tip(warnCls, `⚠️ With your current spec (${yourSpecTxt}), your pool of <strong>${poolLabel}</strong> is <strong>${moreNeeded} short</strong> of the ${fmtGoalWindow(timeGoalHours)} goal${pk === 'one' ? ' as one job' : ''}. To meet it, choose one: ${opts.join('; ')}.`));
       }
     }
 
-    // P optimization
-    const recP = Math.min(30, targetIPs);
-    if (parallelP < recP) {
-      recs.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">💡 <strong>Increase P to ${recP}</strong> — reduces total slices by ~${Math.round((1 - parallelP / recP) * 100)}%, directly cutting the scanner count needed across all specs.</p>`);
+    // P optimization — a larger P means larger slices (P x scaling IPs each) and so fewer slices overall.
+    if (!isJobBased) {
+      const defaultP = isPerim ? 15 : 30;
+      const recP     = Math.min(defaultP, targetIPs);
+      const yourCap  = calcCapacity(capKey, memGBs, cpus, cpuMhz, hasHT);
+      const fitsAtRec = calcMaxJobsPerScanner(yourCap, mlScaling, calcB14(scanType, recP), calcB15(scanType, recP)) >= 1;
+      if (parallelP < recP && fitsAtRec) {
+        recs.push(tip(warnCls, `💡 <strong>Increase P to ${recP}</strong> — larger slices cut total slices by ~${Math.round((1 - parallelP / recP) * 100)}%, which directly reduces the scanners needed when the scan runs as <strong>one large job</strong>. When the scan is already split into jobs, the scanner count barely changes, because each slice also costs proportionally more capacity.`));
+      }
     }
 
-    recs.push(`<p class="text-xs text-blue-200">Est. times use ~${defaultRoundMins} ${roundUnit} default. Preset specs use 2600 MHz, HT off as conservative baseline.</p>`);
-    recs.push(`<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-2 mt-1">ℹ️ <strong class="text-white">About these estimates:</strong> The Scan Time Planner shows how long <em>this scan alone</em> should take under typical Qualys-recommended conditions. If your actual scan time is significantly higher, consider factors such as: other parallel scans running simultaneously, mixed or undersized scanner pool, scan option profile settings (port range, authentication), or slow target network response.</p>`);
+    const sjInfo = singleJobInfo();
+    if (sjInfo && view !== 'one') recs.push(sjInfo);
+    if (dualMode) {
+      recs.push(`<p class="text-xs text-blue-200"><strong>split</strong> = the scan is divided into several jobs, so each scanner runs up to <em>Max Jobs</em> slices in parallel. <strong>1 job</strong> = left as one large job: each scanner takes one slice at a time and the rest queue, even if capacity is free.</p>`);
+    }
+    recs.push(`<p class="text-xs text-blue-200">Est. times use ~${defaultRoundMins} ${roundUnit} ${roundTag}. Preset specs use 2600 MHz, HT off as conservative baseline.</p>`);
+    recs.push(`<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-2 mt-1">ℹ️ <strong class="text-white">About these estimates:</strong> The Scan Time Planner shows how long <em>this scan alone</em> should take under typical Qualys-recommended conditions. If your actual scan time is significantly higher, consider factors such as: other parallel scans running simultaneously, mixed or undersized scanner pool, scan option profile settings (port range, authentication), or slow target network response. If your scans are consistently slower, enter your own time in <strong class="text-white">${isJobBased ? `Avg Time per ${scanType} Job` : 'Avg Scan Time per Host'}</strong> (or work it out from a past scan) and every estimate will use it.</p>`);
 
     document.getElementById('time-planner-recs').innerHTML = recs.join('');
     card.classList.remove('hidden-field');
@@ -1252,37 +1834,30 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
   // ══════════════════════════════════════════════════════════════════════════
   // MODE B — POOL + ROUND TIME (no goal): spec impact on your existing setup
   // ══════════════════════════════════════════════════════════════════════════
-  function calcDurRow(numCpus, memGB, mhz, ht) {
-    const cap    = calcCapacity(capKey, memGB, numCpus, mhz, ht);
-    const mjHw   = calcMaxJobsPerScanner(cap, mlScaling, b14, b15);
-    const mj     = concurrentLimit > 0 ? Math.min(mjHw, concurrentLimit) : mjHw;
-    const rounds = mj > 0 ? Math.ceil(slices / (poolSize * mj)) : null;
-    const total  = rounds != null ? rounds * defaultRoundMins : null;
-    return { mj, rounds, totalMins: total, concCapped: concurrentLimit > 0 && mjHw > concurrentLimit };
-  }
+  const curDur = rowCalc(cpus, memGBs, cpuMhz, hasHT);
 
-  const curDur = calcDurRow(cpus, memGBs, cpuMhz, hasHT);
-
-  function deltaCell(totalMins) {
-    if (!totalMins || !curDur.totalMins) return '<span class="text-white/30 text-xs">—</span>';
-    const pct = (totalMins - curDur.totalMins) / curDur.totalMins * 100;
+  function deltaCell(mins, curMins) {
+    if (!mins || !curMins) return dash;
+    const pct = (mins - curMins) / curMins * 100;
     if (Math.abs(pct) < 2) return '<span class="text-blue-200/60 text-xs">≈ same</span>';
     const faster = pct < 0;
     return `<span class="${faster ? 'text-green-400' : 'text-red-400'} font-bold text-xs">${faster ? '▼' : '▲'} ${Math.abs(Math.round(pct))}%</span>`;
   }
+  const roundsHtml = m => m ? `<span class="text-xs">${m.poolRounds.toLocaleString()}</span>` : dash;
+  const durHtml    = m => m ? `<span class="font-semibold text-white text-xs">${fmtDur(m.poolMins)}</span>` : dash;
 
   const thB = `<tr class="border-b border-gray-400/30 text-blue-200/60">
     <th class="text-left text-xs font-semibold uppercase tracking-wider pb-2 pr-2">Spec</th>
     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">vCPU</th>
     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">RAM</th>
-    <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Max Jobs</th>
+    <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">${maxJobsHeader}</th>
     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Rounds</th>
     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">Est. Duration</th>
     <th class="text-center text-xs font-semibold uppercase tracking-wider pb-2">vs Current</th>
   </tr>`;
 
   function buildDurRow(label, numCpus, memGB, mhz, ht, isYour) {
-    const d   = calcDurRow(numCpus, memGB, mhz, ht);
+    const d   = rowCalc(numCpus, memGB, mhz, ht);
     const bg  = isYour ? 'class="bg-gray-400/30"' : '';
     const nc  = isYour ? 'text-white font-bold' : 'text-white';
     const sc  = isYour ? 'text-blue-200' : 'text-blue-200/70';
@@ -1290,17 +1865,15 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
     const lbl = isYour
       ? `${label}<span class="text-[10px] font-normal text-blue-300 ml-1">${specLabel}</span>`
       : label;
-    const timeSpan = d.totalMins
-      ? `<span class="font-semibold text-white">${fmtDur(d.totalMins)}</span>`
-      : '<span class="text-white/30 text-xs">—</span>';
+    const base = '<span class="text-blue-300 text-xs font-semibold">baseline</span>';
     return `<tr ${bg}>
       <td class="py-2.5 pr-2 ${nc} text-xs font-semibold whitespace-nowrap">${lbl}</td>
       <td class="py-2.5 text-center text-xs ${sc}">${isPhysical ? '—' : numCpus}</td>
       <td class="py-2.5 text-center text-xs ${sc}">${isPhysical ? '—' : memGB + ' GB'}</td>
-      <td class="py-2.5 text-center text-xs ${vc} font-medium">${d.mj || '—'}</td>
-      <td class="py-2.5 text-center text-xs ${vc}">${d.rounds || '—'}</td>
-      <td class="py-2.5 text-center">${timeSpan}</td>
-      <td class="py-2.5 text-center">${isYour ? '<span class="text-blue-300 text-xs font-semibold">baseline</span>' : deltaCell(d.totalMins)}</td>
+      <td class="py-2.5 text-center text-xs ${vc} font-medium">${maxJobsCell(d)}</td>
+      <td class="py-2.5 text-center text-xs ${vc}">${dualCell(roundsHtml(d.split), roundsHtml(d.one))}</td>
+      <td class="py-2.5 text-center">${dualCell(durHtml(d.split), durHtml(d.one))}</td>
+      <td class="py-2.5 text-center">${dualCell(isYour ? base : deltaCell(d.split?.poolMins, curDur.split?.poolMins), isYour ? base : deltaCell(d.one?.poolMins, curDur.one?.poolMins))}</td>
     </tr>`;
   }
 
@@ -1311,18 +1884,28 @@ function updateTimeGoalCard(scanType, scannerType, mlScaling, targetIPs, timeGoa
   document.getElementById('time-planner-table').innerHTML =
     `<table class="w-full text-sm"><thead>${thB}</thead><tbody class="divide-y divide-gray-400/25">${tbodyB}</tbody></table>`;
 
+  renderPlannerViewToggle(dualMode, view);
   document.getElementById('time-goal-subtitle').textContent =
-    `${typeLabel} — ${poolSize} scanner${poolSize !== 1 ? 's' : ''}, ${slices.toLocaleString()} ${sliceLabel} · ~${defaultRoundMins} ${roundUnit} est. · Set a Desired Scan Duration for sizing guidance`;
+    `${typeLabel} — ${poolSize} scanner${poolSize !== 1 ? 's' : ''}, ${slices.toLocaleString()} ${sliceLabel} · ~${defaultRoundMins} ${roundUnit} ${roundTag} · Set a Desired Scan Duration for sizing guidance`;
 
   const recsB = [];
   if (mlScaling === 'OFF' && !isJobBased) {
-    recsB.push(`<p class="text-xs text-indigo-300 bg-indigo-900/40 border border-indigo-500/40 rounded-lg px-3 py-2">💡 <strong>Enabling Parallel ML Scaling (×3)</strong> multiplies max jobs per scanner — up to 3× fewer rounds. Set a Desired Scan Duration to get exact scanner count recommendations.</p>`);
+    recsB.push(`<p class="text-xs text-indigo-300 bg-indigo-900/40 border border-indigo-500/40 rounded-lg px-3 py-2">💡 <strong>Enabling Parallel ML Scaling (×3)</strong> makes each slice 3× larger, so there are ~3× fewer slices. That cuts rounds by up to 3× when the scan runs as <strong>one large job</strong>; when already split into jobs the gain is small, because each slice also needs 3× the capacity. Set a Desired Scan Duration to get exact scanner count recommendations.</p>`);
   }
-  if (concurrentLimit > 0 && [...presets.map(p => calcDurRow(p.cpus, p.mem, 2600, false)), curDur].some(r => r.concCapped)) {
+  const allDur = [...presets.map(p => rowCalc(p.cpus, p.mem, 2600, false)), curDur];
+  if (view !== 'one' && concurrentLimit > 0 && allDur.some(r => r.concCapped)) {
     recsB.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚙️ <strong>Concurrent Scans and Maps = ${concurrentLimit}</strong> caps each scanner at <strong>${concurrentLimit} job${concurrentLimit !== 1 ? 's' : ''}/round</strong> — below what larger specs could run, so the Max Jobs column is limited to ${concurrentLimit}. Raise this limit to benefit from larger specs.</p>`);
   }
+  if (!isPhysical && allDur.some(r => r.mjHw === 0)) {
+    recsB.push(`<p class="text-xs text-amber-300 bg-amber-900/40 border border-amber-500/40 rounded-lg px-3 py-2">⚠️ Specs marked <strong>too low</strong> have less capacity than the cost of one slice at P=${parallelP}${mlScaling === 'ON' ? ' (ML Scaling ON)' : ''}, so they can't accept a slice. Use a larger spec or lower P.</p>`);
+  }
+  const sjInfoB = singleJobInfo();
+  if (sjInfoB && view !== 'one') recsB.push(sjInfoB);
+  if (dualMode) {
+    recsB.push(`<p class="text-xs text-blue-200"><strong>split</strong> = the scan is divided into several jobs, so each scanner runs up to <em>Max Jobs</em> slices in parallel. <strong>1 job</strong> = left as one large job: each scanner takes one slice at a time and the rest queue, even if capacity is free.</p>`);
+  }
   recsB.push(`<p class="text-xs text-blue-200">${isPhysical ? 'Physical scanner — fixed capacity used.' : 'Preset specs use 2600 MHz, HT off as conservative baseline.'} Set a <strong>Desired Scan Duration</strong> to get scanner count and sizing guidance.</p>`);
-  recsB.push(`<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-2 mt-1">ℹ️ <strong class="text-white">About these estimates:</strong> The Scan Time Planner shows how long <em>this scan alone</em> should take under typical Qualys-recommended conditions. If your actual scan time is significantly higher, consider factors such as: other parallel scans running simultaneously, mixed or undersized scanner pool, scan option profile settings (port range, authentication), or slow target network response.</p>`);
+  recsB.push(`<p class="text-xs text-blue-100 bg-blue-900/50 border border-blue-400/40 rounded-lg px-3 py-2 mt-1">ℹ️ <strong class="text-white">About these estimates:</strong> The Scan Time Planner shows how long <em>this scan alone</em> should take under typical Qualys-recommended conditions. If your actual scan time is significantly higher, consider factors such as: other parallel scans running simultaneously, mixed or undersized scanner pool, scan option profile settings (port range, authentication), or slow target network response. If your scans are consistently slower, enter your own time in <strong class="text-white">${isJobBased ? `Avg Time per ${scanType} Job` : 'Avg Scan Time per Host'}</strong> (or work it out from a past scan) and every estimate will use it.</p>`);
   document.getElementById('time-planner-recs').innerHTML = recsB.join('');
   card.classList.remove('hidden-field');
 }
@@ -1375,21 +1958,20 @@ function recalculate() {
   const b15 = calcB15(scanType, parallelP);
   const capacity = calcCapacity(scannerType, memGBs, cpus, cpuMhz, hasHT);
   const maxJobs  = calcMaxJobsPerScanner(capacity, mlScaling, b14, b15);
-  const slices   = calcSlices(scanType, targetIPs, mlScaling, b14, b15);
-  let   scanners = calcScannersNeeded(scanType, scanJobs, targetIPs, maxJobs, slices);
-
-  // Apply concurrent constraint: need enough scanners to sustain effective concurrent jobs
-  if (typeof scanners === 'number' && maxJobs > 0) {
-    scanners = Math.max(scanners, Math.ceil(effectiveConcurrent / maxJobs));
-  }
+  const slices   = calcSlices(scanType, targetIPs, mlScaling, parallelP);
+  // Concurrent Scans and Maps / Concurrent WAS Scans caps how many slices (jobs) any one scanner can run
+  // at once — same cap the tradeoff table and Scan Time Planner use (see effMaxJobs in updateTradeoffTable
+  // / calcPlannerRow). Scanner-count and Perimeter subscription cap (shared with the exports).
+  const effMaxJobs  = effectiveConcurrent > 0 ? Math.min(maxJobs, effectiveConcurrent) : maxJobs;
+  const constrained = applyScannerConstraints(calcScannersNeeded(scanType, scanJobs, targetIPs, effMaxJobs, slices), isPerimeter, extScanners);
+  let   scanners = constrained.scanners;
 
   // Perimeter cap check
   const capMsgEl = document.getElementById('perimeter-cap-msg');
   if (isPerimeter && capMsgEl) {
-    if (typeof scanners === 'number' && scanners > extScanners) {
-      capMsgEl.textContent = `⚠ ${scanners} scanners estimated but your subscription limit is ${extScanners} — consider reducing target scope, increasing P, or splitting into multiple scan windows.`;
+    if (constrained.capped) {
+      capMsgEl.textContent = `⚠ ${constrained.requested} scanners estimated but your subscription limit is ${extScanners} — consider reducing target scope, increasing P, or splitting into multiple scan windows.`;
       capMsgEl.classList.remove('hidden');
-      scanners = extScanners;
     } else {
       capMsgEl.classList.add('hidden');
     }
@@ -1406,8 +1988,8 @@ function recalculate() {
   if (scanners === 'LOW_CAP') {
     resultEl.textContent = '⚠';
     noteEl.textContent   = maxJobs === 0
-      ? 'Scanner capacity too low — try increasing CPU speed or RAM'
-      : 'Too few target IPs for current Parallel Host Scans (P) — reduce P to a value ≤ alive IP count';
+      ? 'Scanner capacity is below the cost of one slice at this P — increase CPU speed or RAM, or lower P'
+      : 'Enter the number of target IPs to scan';
     cardEl.className = cardEl.className.replace(/from-blue-\d+ to-blue-\d+/, 'from-orange-500 to-orange-600');
     if (infoEl) infoEl.classList.add('hidden');
     const infoMapWasEl = document.getElementById('card-scanners-info-mapwas');
@@ -1428,13 +2010,14 @@ function recalculate() {
       if (infoMapWasEl) {
         if (st === 'map') {
           const mapRounds  = Math.ceil(scanJobs / scanners);
-          const mapDurStr  = formatDuration(mapRounds * 25);
+          const mapRt      = getRoundTime('MAP');
+          const mapDurStr  = formatDuration(mapRounds * mapRt.mins);
           infoMapWasEl.innerHTML = `
             <div class="flex items-center gap-3 mb-3">
               <div class="text-center">
                 <p class="text-xs text-blue-300 uppercase tracking-wider mb-0.5">Est. Duration</p>
                 <p class="text-2xl font-black text-white">~${mapDurStr}</p>
-                <p class="text-xs text-blue-300">${mapRounds} round${mapRounds !== 1 ? 's' : ''} &times; ~25 min/job</p>
+                <p class="text-xs text-blue-300">${mapRounds} round${mapRounds !== 1 ? 's' : ''} &times; ~${mapRt.mins} min/job ${roundTimeTag(mapRt)}</p>
               </div>
             </div>
             <p class="text-blue-100/90 text-sm font-medium leading-relaxed">
@@ -1447,13 +2030,14 @@ function recalculate() {
             </ul>`;
         } else {
           const wasRounds  = Math.ceil(scanJobs / scanners);
-          const wasDurStr  = formatDuration(wasRounds * 10);
+          const wasRt      = getRoundTime('WAS');
+          const wasDurStr  = formatDuration(wasRounds * wasRt.mins);
           infoMapWasEl.innerHTML = `
             <div class="flex items-center gap-3 mb-3">
               <div class="text-center">
                 <p class="text-xs text-blue-300 uppercase tracking-wider mb-0.5">Est. Duration</p>
                 <p class="text-2xl font-black text-white">~${wasDurStr}</p>
-                <p class="text-xs text-blue-300">${wasRounds} round${wasRounds !== 1 ? 's' : ''} &times; ~10 min/job</p>
+                <p class="text-xs text-blue-300">${wasRounds} round${wasRounds !== 1 ? 's' : ''} &times; ~${wasRt.mins} min/job ${roundTimeTag(wasRt)}</p>
               </div>
             </div>
             <p class="text-blue-100/90 text-sm font-medium leading-relaxed">
@@ -1480,7 +2064,15 @@ function recalculate() {
 
   // Secondary cards
   document.getElementById('result-capacity').textContent = capacity.toLocaleString();
-  document.getElementById('result-maxjobs').textContent  = maxJobs === 0 ? '—' : maxJobs.toLocaleString();
+  // Shows the effective max (hardware capped by Concurrent Scans and Maps / Concurrent WAS Scans) —
+  // the same number used everywhere else (scanner count, tradeoff table, planner, exports).
+  document.getElementById('result-maxjobs').textContent  = effMaxJobs === 0 ? '—' : effMaxJobs.toLocaleString();
+  const maxJobsNoteEl = document.getElementById('result-maxjobs-note');
+  if (maxJobsNoteEl) {
+    maxJobsNoteEl.textContent = effMaxJobs > 0 && effMaxJobs < maxJobs
+      ? `max simultaneous jobs — capped by concurrency limit (hardware could run ${maxJobs.toLocaleString()})`
+      : 'max simultaneous jobs (1 slice per job at a time)';
+  }
   document.getElementById('result-slices').textContent   = slices === 'N/A' ? 'N/A' : (slices === 0 ? '—' : slices.toLocaleString());
 
   // Slices don't apply to MAP/WAS (jobs are dispatched one-per-target) — hide those cards.
@@ -1492,7 +2084,7 @@ function recalculate() {
   updateTradeoffTable(scanType, mlScaling, scannerType, memGBs, cpus, cpuMhz, hasHT, targetIPs, scanJobs, parallelP, scanners, concurrentJobs);
 
   // Explanation
-  updateExplanation(scanType, scannerType, mlScaling, parallelP, cpus, capacity, maxJobs, slices, scanners, targetIPs, scanJobs);
+  updateExplanation(scanType, scannerType, mlScaling, parallelP, cpus, capacity, maxJobs, effMaxJobs, effectiveConcurrent, slices, scanners, targetIPs, scanJobs);
 
   // Recommendations
   updateRecommendations(scanners, scanType, slices, maxJobs);
@@ -1508,17 +2100,20 @@ function recalculate() {
   document.getElementById('summary-panel').classList.remove('hidden-field');
 }
 
-function updateExplanation(scanType, scannerType, mlScaling, parallelP, cpus, capacity, maxJobs, slices, scanners, targetIPs, scanJobs) {
+function updateExplanation(scanType, scannerType, mlScaling, parallelP, cpus, capacity, maxJobs, effMaxJobs, effectiveConcurrent, slices, scanners, targetIPs, scanJobs) {
   const el = document.getElementById('explanation-text');
   const st = scanType.toLowerCase();
   const isMapWas = st === 'map' || st === 'was';
+  const isCapped = effMaxJobs > 0 && effMaxJobs < maxJobs;
   const scalingDesc = mlScaling === 'ON' ? `(3× = ${parallelP * 3} processes)` : '';
+  const concLabel = st === 'was' ? 'Concurrent WAS Scans' : 'Concurrent Scans and Maps';
   let html = `
     <p>Scanner capacity: <strong>${capacity.toLocaleString()}</strong> units with <strong>${parallelP}</strong> parallel host scans ${scalingDesc}.</p>
-    <p>Each scanner can handle up to <strong>${maxJobs}</strong> parallel scan ${maxJobs === 1 ? 'slice' : 'slices'}.</p>
+    <p>Each scanner can handle up to <strong>${maxJobs}</strong> parallel scan ${maxJobs === 1 ? 'slice' : 'slices'}${isCapped ? `, but your <strong>${concLabel}</strong> limit of ${effectiveConcurrent} caps this to <strong>${effMaxJobs}</strong> in practice` : ''}.</p>
   `;
   if (!isMapWas) {
-    html += `<p><strong>${slices}</strong> scan slices needed to distribute <strong>${targetIPs.toLocaleString()}</strong> IPs across all scanners.</p>`;
+    const sliceIPs = calcSliceIPs(scanType, mlScaling, parallelP), perIP = calcPerIPCost(scanType), sliceCost = calcSliceCost(scanType, mlScaling, parallelP);
+    html += `<p>Each slice covers up to <strong>${sliceIPs.toLocaleString()}</strong> IPs (P × scaling) and costs <strong>${sliceCost.toLocaleString()}</strong> capacity units (${sliceIPs.toLocaleString()} IPs × ${perIP} per IP). Scanner capacity is measured in cost units, so it fits <strong>${maxJobs}</strong> whole slice${maxJobs === 1 ? '' : 's'} at once${isCapped ? ` (<strong>${effMaxJobs}</strong> after the ${concLabel} cap)` : ''}. <strong>${slices.toLocaleString()}</strong> slices are needed to cover <strong>${targetIPs.toLocaleString()}</strong> IPs.</p>`;
   }
   html += `<p class="text-xs italic text-gray-400 mt-2">These estimates are based on recommended scan environments, configurations, network topologies, and scan settings. Performance and time estimates may vary based on slow or unresponsive targets, throttled or firewalled network traffic, number of hops, and overall network speed.</p>`;
   el.innerHTML = html;
@@ -1562,7 +2157,7 @@ function updateSummary(scanType, scannerType, cpus, memGBs, cpuMhz, parallelP, m
   const rows = [
     ['Scan Type', scanType],
     isMapWas
-      ? [`${scanType} Scan Jobs`, scanJobs.toLocaleString()]
+      ? [`${scanType} Jobs`, scanJobs.toLocaleString()]
       : ['Target IPs', targetIPs.toLocaleString()],
     ['Scanner Type', scannerType],
   ];
@@ -1584,6 +2179,7 @@ function updateSummary(scanType, scannerType, cpus, memGBs, cpuMhz, parallelP, m
   rows.push(['Parallel Host Scans (P)', parallelP]);
   if (!isMapWas) rows.push(['Parallel ML Scaling', mlScaling]);
   rows.push([st === 'was' ? 'Concurrent WAS Scans' : 'Concurrent Scans and Maps', concurrentJobs]);
+  rows.push(roundTimeExportRow(scanType).slice(0, 2));
 
   tbody.innerHTML = rows.map(([k, v]) =>
     `<tr class="py-1"><td class="py-2 text-gray-500 pr-4 w-56">${k}</td><td class="py-2 font-medium text-gray-800">${v}</td></tr>`
@@ -1597,8 +2193,8 @@ const SCAN_TYPE_DESCS = {
   VM:  'Vulnerability Management — scans for open ports, services, and vulnerabilities on each host.',
   PC:  'Policy Compliance — checks configuration compliance on each target host.',
   PCI: 'PCI Compliance — deep compliance scan, same capacity model as VM but significantly longer per target (~1 hr/IP).',
-  MAP: 'Network Map — maps a full IP range or domain. One scan job per range.',
-  WAS: 'Web App Scan — one scan job per web application target (~10 min/app).',
+  MAP: 'Network Map — maps a full IP range or domain. One MAP job per range.',
+  WAS: 'Web App Scan — one WAS job per web application target (~10 min/app).',
 };
 
 function setScanType(type) {
@@ -1623,8 +2219,11 @@ function setScanType(type) {
   if (isMapWas) {
     const hint = document.getElementById('mapwas-jobs-hint');
     if (hint) hint.textContent = `One ${type} job per target`;
+    const jobsLabel = document.getElementById('mapwas-jobs-label');
+    if (jobsLabel) jobsLabel.textContent = `Number of ${type} Jobs`;
   }
   toggle('field-time-goal',     true);
+  updateRoundTimeField();
   recalculate();
 }
 
@@ -1709,18 +2308,18 @@ function onScannerTypeChange() {
     if (sizingTbody) {
       if (isPerimeter) {
         sizingTbody.innerHTML = [
-          `<tr><td class="py-1">Standard</td><td class="text-center font-semibold">8</td><td class="text-center font-semibold">16 GB</td><td class="text-center">1:2</td></tr>`,
-          `<tr><td class="py-1">Performance</td><td class="text-center font-semibold">8</td><td class="text-center font-semibold">32 GB</td><td class="text-center">1:4</td></tr>`,
-          `<tr><td class="py-1">High-load</td><td class="text-center font-semibold">16</td><td class="text-center font-semibold">32 GB</td><td class="text-center">1:2</td></tr>`,
+          `<tr><td class="py-1">Standard, uniform load</td><td class="text-center font-semibold">8</td><td class="text-center font-semibold">16 GB</td><td class="text-center">1:2</td></tr>`,
+          `<tr><td class="py-1">Medium–high load, WAS scans</td><td class="text-center font-semibold">8</td><td class="text-center font-semibold">24 GB</td><td class="text-center">1:3</td></tr>`,
+          `<tr><td class="py-1">Heavy web pages, very large jobs (full port range, max QIDs)</td><td class="text-center font-semibold">8</td><td class="text-center font-semibold">32 GB</td><td class="text-center">1:4</td></tr>`,
         ].join('');
-        if (sizingNote) sizingNote.innerHTML = 'Minimum <strong>8 vCPU</strong> for Perimeter. High-traffic environments: 16 vCPU / 32 GB.';
+        if (sizingNote) sizingNote.innerHTML = 'Minimum <strong>8 vCPU</strong> for Perimeter. Pick the ratio by workload: <strong>1:2</strong> standard uniform load, <strong>1:3</strong> medium–high load / WAS scans, <strong>1:4</strong> heavy web pages or very large jobs. High-traffic environments: 16 vCPU and above.';
       } else {
         sizingTbody.innerHTML = [
-          `<tr><td class="py-1">Min stable</td><td class="text-center">2</td><td class="text-center">4 GB</td><td class="text-center">1:2</td></tr>`,
-          `<tr><td class="py-1">Small / Medium</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">8 GB</td><td class="text-center">1:2</td></tr>`,
-          `<tr><td class="py-1">Enterprise</td><td class="text-center font-semibold">8 and above</td><td class="text-center font-semibold">16 GB and above</td><td class="text-center">1:2</td></tr>`,
+          `<tr><td class="py-1">Standard, uniform load</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">8 GB</td><td class="text-center">1:2</td></tr>`,
+          `<tr><td class="py-1">Medium–high load, WAS scans</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">12 GB</td><td class="text-center">1:3</td></tr>`,
+          `<tr><td class="py-1">Heavy web pages, very large jobs (full port range, max QIDs)</td><td class="text-center font-semibold">4</td><td class="text-center font-semibold">16 GB</td><td class="text-center">1:4</td></tr>`,
         ].join('');
-        if (sizingNote) sizingNote.innerHTML = 'Ideal ratio: <strong>1:2 or 1:3</strong> (vCPU:GB). Max: 1:4.';
+        if (sizingNote) sizingNote.innerHTML = 'Pick the ratio by workload: <strong>1:2</strong> standard uniform load, <strong>1:3</strong> medium–high load / WAS scans, <strong>1:4</strong> heavy web pages or very large jobs (full port range, max QIDs).';
       }
     }
   }
@@ -1763,11 +2362,19 @@ function downloadCSV() {
   const b15 = calcB15(scanType, parallelP);
   const capacity = calcCapacity(scannerType, memGBs, cpus, cpuMhz, hasHT);
   const maxJobs  = calcMaxJobsPerScanner(capacity, mlScaling, b14, b15);
-  const slices   = calcSlices(scanType, targetIPs, mlScaling, b14, b15);
-  const scanners = calcScannersNeeded(scanType, scanJobs, targetIPs, maxJobs, slices);
+  const slices   = calcSlices(scanType, targetIPs, mlScaling, parallelP);
   const st = scanType.toLowerCase();
   const isMapWas = st === 'map' || st === 'was';
   const isPhysical = scannerType.startsWith('Physical');
+  const extScanners = parseInt(document.getElementById('extScanners')?.value) || 40;
+  // Concurrent Scans and Maps / Concurrent WAS Scans caps how many slices (jobs) any one scanner can run
+  // at once — same cap the on-screen card, tradeoff table and Scan Time Planner use.
+  const effectiveConcurrent = st === 'was' ? concurrentWAS : concurrentJobs;
+  const effMaxJobs = effectiveConcurrent > 0 ? Math.min(maxJobs, effectiveConcurrent) : maxJobs;
+  const scanners = applyScannerConstraints(calcScannersNeeded(scanType, scanJobs, targetIPs, effMaxJobs, slices), scannerType === 'Perimeter', extScanners).scanners;
+  const plannerCtx = { scanType, scannerType, mlScaling, memGBs, cpus, cpuMhz, hasHT, parallelP, targetIPs, slices, b14, b15,
+    timeGoalHours: getTimeGoalHours(), poolSize: parseInt(document.getElementById('poolSizeInput')?.value) || 0,
+    concurrentLimit: effectiveConcurrent, extScannerCap: extScanners };
 
   let csv = '';
   csv += csvRow(['Qualys Scanner Count & Capacity Calculator']);
@@ -1779,7 +2386,7 @@ function downloadCSV() {
   csv += csvRow(['Field', 'Value', 'Notes']);
   csv += csvRow(['Scan Type', scanType, 'VM / PC / PCI / MAP / WAS']);
   if (isMapWas) {
-    csv += csvRow([`Number of ${scanType} Scan Jobs`, scanJobs, `One job per ${scanType} target`]);
+    csv += csvRow([`Number of ${scanType} Jobs`, scanJobs, `One ${scanType} job per target`]);
   } else {
     csv += csvRow(['Number of Alive Target IPs', targetIPs, 'Live hosts (VM / PC / PCI)']);
   }
@@ -1799,120 +2406,42 @@ function downloadCSV() {
   } else {
     csv += csvRow(['Concurrent Scans and Maps', concurrentJobs, 'backoffice setting — caps jobs/slices per scanner']);
   }
+  csv += csvRow(roundTimeExportRow(scanType));
   csv += csvRow([]);
 
   // Outputs
   csv += csvRow(['ESTIMATED OUTPUTS']);
   csv += csvRow(['Metric', 'Value', 'Description']);
   csv += csvRow(['Total Scanner Capacity', capacity, 'Capacity units when idle']);
-  csv += csvRow(['Max Slices in Parallel per Scanner', maxJobs === 0 ? 'N/A' : maxJobs, '1 slice per job at a time']);
+  csv += csvRow(['Max Slices in Parallel per Scanner', maxJobs === 0 ? 'N/A' : effMaxJobs,
+    effMaxJobs > 0 && effMaxJobs < maxJobs
+      ? `1 slice per job at a time; hardware could run ${maxJobs}, capped by ${st === 'was' ? 'Concurrent WAS Scans' : 'Concurrent Scans and Maps'}`
+      : '1 slice per job at a time']);
   csv += csvRow(['Total Slices', slices === 'N/A' ? 'N/A' : slices, 'Slices to cover all target IPs']);
   csv += csvRow(['Scanners Needed (Fastest)', scanners === 'LOW_CAP' ? 'Capacity Too Low' : scanners, 'Single-round completion']);
   csv += csvRow([]);
 
-  // Trade-off strategies (VM/PC only)
+  // Trade-off strategies (VM/PC only) — same rows as the on-screen Parallelism Tradeoff table
   if (!isMapWas && typeof scanners === 'number' && scanners >= 1 && typeof slices === 'number' && slices > 0 && maxJobs > 0) {
     csv += csvRow(['SCANNER POOL TRADE-OFF']);
-    csv += csvRow(['Strategy', 'Scanners (max parallel)', 'Jobs to Create', 'Slices/Burst', 'Bursts', 'Est. Duration']);
-    const strategies = [
-      { k: scanners,                                label: 'Fastest (speed first)' },
-      { k: Math.max(1, Math.round(scanners * 0.75)), label: 'Balanced (good middle ground)' },
-      { k: Math.max(1, Math.round(scanners * 0.5)),  label: 'Economical (fewer scanners)' },
-      { k: Math.max(1, Math.round(scanners * 0.25)), label: 'Minimal pool (lowest footprint)' },
-    ];
-    const seen = new Set();
-    const minPR = st === 'pci' ? 60 : 5;
-    const maxPR = st === 'pci' ? 120 : 10;
-    strategies.filter(s => { if (seen.has(s.k)) return false; seen.add(s.k); return true; })
-      .forEach(({ k, label }) => {
-        const rounds = Math.ceil(slices / (k * maxJobs));
-        const minJobs = Math.min(maxJobs, Math.max(1, Math.ceil(slices / (k * rounds))));
-        const slicesPerRound = k * minJobs;
-        csv += csvRow([label, k, minJobs, slicesPerRound, rounds, `${rounds * minPR}–${rounds * maxPR} min`]);
-      });
-    csv += csvRow([]);
-  }
-
-  // Time Goal Planner sections (VM/PC only, when inputs set)
-  const csvTimeGoal   = getTimeGoalHours();
-  const csvObsMins    = state.scanType === 'PCI' ? 60 : (state.scanType === 'MAP' ? 25 : (state.scanType === 'WAS' ? 10 : 7.5));
-  const csvPoolSize   = parseInt(document.getElementById('poolSizeInput')?.value)       || 0;
-  const planPresets   = [
-    { label: 'Minimal',     cpus: 2, mem: 4  },
-    { label: 'Small',       cpus: 4, mem: 8  },
-    { label: 'Medium',      cpus: 4, mem: 16 },
-    { label: 'Large',       cpus: 8, mem: 16 },
-    { label: 'XL',          cpus: 8, mem: 32 },
-    { label: 'Your Config', cpus, mem: memGBs, custom: true },
-  ];
-
-  function csvFmtDur(mins) {
-    if (!mins) return '—';
-    const h = Math.floor(mins / 60), m = Math.round(mins % 60);
-    return h > 0 ? (m > 0 ? `${h} hr ${m} min` : `${h} hr`) : `${m} min`;
-  }
-
-  if (!isMapWas && targetIPs > 0 && csvTimeGoal > 0 && typeof slices === 'number' && slices > 0) {
-    const maxRounds = Math.floor((csvTimeGoal * 60) / csvObsMins);
-    if (maxRounds >= 1) {
-      const minThroughput = Math.ceil(slices / maxRounds);
-      csv += csvRow(['SCAN TIME PLANNER']);
-      csv += csvRow([`Goal: ${scanType}-scan ${targetIPs.toLocaleString()} IPs within ${csvTimeGoal}h at P=${parallelP}`]);
-      csv += csvRow(['Spec', 'vCPU', 'RAM (GB)', 'Internal Scanner Count', 'External/Perimeter Count']);
-      planPresets.forEach(p => {
-        const hz = p.custom ? cpuMhz : 2600, ht = p.custom ? hasHT : false;
-        const capI = calcCapacity('Virtual-or-Container-Internal', p.mem, p.cpus, hz, ht);
-        const capE = calcCapacity('Perimeter', p.mem, p.cpus, hz, ht);
-        const mjI  = calcMaxJobsPerScanner(capI, mlScaling, b14, b15);
-        const mjE  = calcMaxJobsPerScanner(capE, mlScaling, b14, b15);
-        csv += csvRow([p.label, p.cpus, p.mem,
-          mjI > 0 ? Math.ceil(minThroughput / mjI) : 'N/A',
-          mjE > 0 ? Math.ceil(minThroughput / mjE) : 'N/A']);
-      });
-      csv += csvRow(['Note', `Counts assume ~${csvObsMins} min/round average. Preset rows: 2600 MHz, HT off.`]);
-      csv += csvRow([]);
-    }
-  }
-
-  if (!isMapWas && targetIPs > 0 && csvObsMins > 0 && csvPoolSize > 0 && typeof slices === 'number' && slices > 0) {
-    const isPerim   = scannerType === 'Perimeter';
-    const capKey    = scannerType;
-    const typeLabel = isPerim ? 'External/Perimeter scanner' : 'Internal scanner';
-    const curCap   = calcCapacity(capKey, memGBs, cpus, cpuMhz, hasHT);
-    const curMj    = calcMaxJobsPerScanner(curCap, mlScaling, b14, b15);
-    const curRounds = curMj > 0 ? Math.ceil(slices / (csvPoolSize * curMj)) : null;
-    const curTotalMins = curRounds ? curRounds * csvObsMins : null;
-
-    function pctVsCur(mins) {
-      if (!mins || !curTotalMins) return '—';
-      return `${((mins - curTotalMins) / curTotalMins * 100).toFixed(1)}%`;
-    }
-
-    csv += csvRow(['SPEC UPGRADE IMPACT']);
-    csv += csvRow([`${typeLabel} — ${csvPoolSize} scanner${csvPoolSize !== 1 ? 's' : ''}, ${csvObsMins} min/round observed, ${slices} total slices`]);
-    csv += csvRow(['Spec', 'vCPU', 'RAM (GB)', 'Max Jobs/Scanner', 'Rounds', 'Est. Duration', 'vs Your Config']);
-    planPresets.slice(0, 5).forEach(p => {
-      const cap  = calcCapacity(capKey, p.mem, p.cpus, 2600, false);
-      const mj   = calcMaxJobsPerScanner(cap, mlScaling, b14, b15);
-      const rds  = mj > 0 ? Math.ceil(slices / (csvPoolSize * mj)) : null;
-      const mins = rds ? rds * csvObsMins : null;
-      csv += csvRow([p.label, p.cpus, p.mem, mj || '—', rds || '—', csvFmtDur(mins), pctVsCur(mins)]);
+    csv += csvRow(['Strategy', 'Scanners (max parallel)', 'Jobs to Create', 'Slices/Burst', 'Bursts', 'Est. Duration (split into jobs)', 'Bursts (if left as 1 job)', 'Est. Duration (if left as 1 job)']);
+    const rt = getRoundTime(scanType);
+    calcTradeoffRows(slices, scanners, effMaxJobs, rt.min, rt.max).forEach(r => {
+      csv += csvRow([`${r.label} (${r.tag})`, r.k, r.minJobs, r.slicesPerRound, r.rounds, fmtDurRange(r.minMins, r.maxMins),
+        r.rounds1, fmtDurRange(r.minMins1, r.maxMins1)]);
     });
-    csv += csvRow(['Your Config', cpus, memGBs, curMj || '—', curRounds || '—', csvFmtDur(curTotalMins), 'baseline']);
-    csv += csvRow([]);
-
-    csv += csvRow(['POOL SIZE IMPACT']);
-    csv += csvRow([`Spec: ${cpus}vCPU / ${memGBs} GB${hasHT ? ' / HT' : ''} — ${curMj || 0} max jobs/scanner`]);
-    csv += csvRow(['Scanner Count', 'Rounds', 'Est. Duration', 'vs Current Pool']);
-    const poolMax = Math.min(Math.max(csvPoolSize * 2, 5), 20);
-    for (let p = 1; p <= poolMax; p++) {
-      const rds  = curMj > 0 ? Math.ceil(slices / (p * curMj)) : null;
-      const mins = rds ? rds * csvObsMins : null;
-      const vs   = p === csvPoolSize ? 'baseline' : pctVsCur(mins);
-      csv += csvRow([p === csvPoolSize ? `${p} (current)` : p, rds || '—', csvFmtDur(mins), vs]);
-    }
     csv += csvRow([]);
   }
+
+  // Scan Time Planner sections (VM/PC/PCI only, when inputs set) — shared with the on-screen planner
+  buildPlannerSections(plannerCtx).forEach(sec => {
+    csv += csvRow([sec.title]);
+    csv += csvRow([sec.subtitle]);
+    csv += csvRow(sec.header);
+    sec.rows.forEach(r => { csv += csvRow(r); });
+    if (sec.note) csv += csvRow(['Note', sec.note]);
+    csv += csvRow([]);
+  });
 
   csv += csvRow(['DISCLAIMER']);
   csv += csvRow(['Ballpark estimates based on standard scan profile settings, recommended scanner sizing, and normal target network conditions — assuming this is the only scan running on the scanner. A concurrent scan on the same scanner will reduce throughput. Actual results also vary by: scan preferences, port lists, QID count, network topology, and environment settings.']);
@@ -1949,11 +2478,19 @@ function downloadXLSX() {
   const b15 = calcB15(scanType, parallelP);
   const capacity = calcCapacity(scannerType, memGBs, cpus, cpuMhz, hasHT);
   const maxJobs  = calcMaxJobsPerScanner(capacity, mlScaling, b14, b15);
-  const slices   = calcSlices(scanType, targetIPs, mlScaling, b14, b15);
-  const scanners = calcScannersNeeded(scanType, scanJobs, targetIPs, maxJobs, slices);
+  const slices   = calcSlices(scanType, targetIPs, mlScaling, parallelP);
   const st = scanType.toLowerCase();
   const isMapWas = st === 'map' || st === 'was';
   const isPhysical = scannerType.startsWith('Physical');
+  const extScanners = parseInt(document.getElementById('extScanners')?.value) || 40;
+  // Concurrent Scans and Maps / Concurrent WAS Scans caps how many slices (jobs) any one scanner can run
+  // at once — same cap the on-screen card, tradeoff table and Scan Time Planner use.
+  const effectiveConcurrent = st === 'was' ? concurrentWAS : concurrentJobs;
+  const effMaxJobs = effectiveConcurrent > 0 ? Math.min(maxJobs, effectiveConcurrent) : maxJobs;
+  const scanners = applyScannerConstraints(calcScannersNeeded(scanType, scanJobs, targetIPs, effMaxJobs, slices), scannerType === 'Perimeter', extScanners).scanners;
+  const plannerCtx = { scanType, scannerType, mlScaling, memGBs, cpus, cpuMhz, hasHT, parallelP, targetIPs, slices, b14, b15,
+    timeGoalHours: getTimeGoalHours(), poolSize: parseInt(document.getElementById('poolSizeInput')?.value) || 0,
+    concurrentLimit: effectiveConcurrent, extScannerCap: extScanners };
 
   const wb = XLSX.utils.book_new();
 
@@ -1966,7 +2503,7 @@ function downloadXLSX() {
     ['Scan Type', scanType, 'VM / PC / PCI / MAP / WAS'],
   ];
   if (isMapWas) {
-    reportData.push([`Number of ${scanType} Scan Jobs`, scanJobs, `One job per ${scanType} target`]);
+    reportData.push([`Number of ${scanType} Jobs`, scanJobs, `One ${scanType} job per target`]);
   } else {
     reportData.push(['Number of Alive Target IPs', targetIPs, 'Count of live hosts (VM / PC / PCI)']);
   }
@@ -1986,14 +2523,31 @@ function downloadXLSX() {
   } else {
     reportData.push(['Concurrent Scans and Maps', concurrentJobs, 'backoffice setting — caps jobs/slices per scanner']);
   }
+  reportData.push(roundTimeExportRow(scanType));
   reportData.push(['', '', '']);
   reportData.push(['ESTIMATED OUTPUTS', '', '']);
   reportData.push(['Metric', 'Value', 'Description']);
   reportData.push(['Total Scanner Capacity', capacity, 'Capacity units when idle']);
-  reportData.push(['Max Slices in Parallel per Scanner', maxJobs === 0 ? 'N/A' : maxJobs, 'Max simultaneous jobs (1 slice per job at a time)']);
+  reportData.push(['Max Slices in Parallel per Scanner', maxJobs === 0 ? 'N/A' : effMaxJobs,
+    effMaxJobs > 0 && effMaxJobs < maxJobs
+      ? `Max simultaneous jobs (1 slice per job at a time); hardware could run ${maxJobs}, capped by ${st === 'was' ? 'Concurrent WAS Scans' : 'Concurrent Scans and Maps'}`
+      : 'Max simultaneous jobs (1 slice per job at a time)']);
   reportData.push(['Total Slices', slices === 'N/A' ? 'N/A' : slices, 'Slices needed to cover all target IPs']);
   reportData.push(['Scanners Needed', scanners === 'LOW_CAP' ? 'Capacity Too Low' : scanners, 'Primary estimate']);
   reportData.push(['', '', '']);
+
+  // Trade-off strategies (VM/PC/PCI only) — same rows as the on-screen Parallelism Tradeoff table and the CSV export
+  if (!isMapWas && typeof scanners === 'number' && scanners >= 1 && typeof slices === 'number' && slices > 0 && maxJobs > 0) {
+    reportData.push(['SCANNER POOL TRADE-OFF', '', '']);
+    reportData.push(['Strategy', 'Scanners (max parallel)', 'Jobs to Create', 'Slices/Burst', 'Bursts', 'Est. Duration (split into jobs)', 'Bursts (if left as 1 job)', 'Est. Duration (if left as 1 job)']);
+    const rt = getRoundTime(scanType);
+    calcTradeoffRows(slices, scanners, effMaxJobs, rt.min, rt.max).forEach(r => {
+      reportData.push([`${r.label} (${r.tag})`, r.k, r.minJobs, r.slicesPerRound, r.rounds, fmtDurRange(r.minMins, r.maxMins),
+        r.rounds1, fmtDurRange(r.minMins1, r.maxMins1)]);
+    });
+    reportData.push(['', '', '']);
+  }
+
   reportData.push(['DISCLAIMER', '', '']);
   reportData.push([
     'Ballpark estimates based on standard scan profile settings, recommended scanner sizing, and normal target network conditions — assuming this is the only scan running on the scanner. A concurrent scan on the same scanner will reduce throughput. Actual results also vary by: scan preferences, port lists, QID count, network topology, and environment settings.',
@@ -2005,106 +2559,23 @@ function downloadXLSX() {
   ws['!cols'] = [{ wch: 45 }, { wch: 20 }, { wch: 55 }];
   XLSX.utils.book_append_sheet(wb, ws, 'Capacity Report');
 
-  // ── Sheet 2: Time Planner (VM/PC only, when any planner input is set) ──
-  const xlTimeGoal  = getTimeGoalHours();
-  const xlObsMins   = state.scanType === 'PCI' ? 60 : (state.scanType === 'MAP' ? 25 : (state.scanType === 'WAS' ? 10 : 7.5));
-  const xlPoolSize  = parseInt(document.getElementById('poolSizeInput')?.value)        || 0;
-
-  if (!isMapWas && targetIPs > 0 && (xlTimeGoal > 0 || xlPoolSize > 0) && typeof slices === 'number' && slices > 0) {
-    const xlData = [
-      ['QUALYS SCAN TIME PLANNER', '', '', '', '', '', ''],
-      ['', '', '', '', '', '', ''],
-    ];
-
-    const xlPresets = [
-      { label: 'Minimal',     cpus: 2, mem: 4  },
-      { label: 'Small',       cpus: 4, mem: 8  },
-      { label: 'Medium',      cpus: 4, mem: 16 },
-      { label: 'Large',       cpus: 8, mem: 16 },
-      { label: 'XL',          cpus: 8, mem: 32 },
-    ];
-
-    function xlFmtDur(mins) {
-      if (!mins) return '—';
-      const h = Math.floor(mins / 60), m = Math.round(mins % 60);
-      return h > 0 ? (m > 0 ? `${h} hr ${m} min` : `${h} hr`) : `${m} min`;
-    }
-
-    // Section A: Scanner Count to Meet Time Goal
-    if (xlTimeGoal > 0) {
-      const maxRounds = Math.floor((xlTimeGoal * 60) / xlObsMins);
-      if (maxRounds >= 1) {
-        const minTP = Math.ceil(slices / maxRounds);
-        xlData.push([`SCANNER COUNT TO MEET TIME GOAL`, '', '', '', '', '', '']);
-        xlData.push([`Goal: ${scanType}-scan ${targetIPs.toLocaleString()} IPs within ${xlTimeGoal}h at P=${parallelP}`, '', '', '', '', '', '']);
-        xlData.push(['Spec', 'vCPU', 'RAM (GB)', 'Internal Scanner Count', 'External/Perimeter Count', '', '']);
-        xlPresets.forEach(p => {
-          const capI = calcCapacity('Virtual-or-Container-Internal', p.mem, p.cpus, 2600, false);
-          const capE = calcCapacity('Perimeter', p.mem, p.cpus, 2600, false);
-          const mjI  = calcMaxJobsPerScanner(capI, mlScaling, b14, b15);
-          const mjE  = calcMaxJobsPerScanner(capE, mlScaling, b14, b15);
-          xlData.push([p.label, p.cpus, p.mem,
-            mjI > 0 ? Math.ceil(minTP / mjI) : 'N/A',
-            mjE > 0 ? Math.ceil(minTP / mjE) : 'N/A', '', '']);
-        });
-        const ycI = calcMaxJobsPerScanner(calcCapacity('Virtual-or-Container-Internal', memGBs, cpus, cpuMhz, hasHT), mlScaling, b14, b15);
-        const ycE = calcMaxJobsPerScanner(calcCapacity('Perimeter', memGBs, cpus, cpuMhz, hasHT), mlScaling, b14, b15);
-        xlData.push([`Your Config (${cpus}vCPU/${memGBs}GB${hasHT ? '/HT' : ''})`, cpus, memGBs,
-          ycI > 0 ? Math.ceil(minTP / ycI) : 'N/A',
-          ycE > 0 ? Math.ceil(minTP / ycE) : 'N/A', '', '']);
-        xlData.push([`Note: assumes ~${xlObsMins} min/round average. Preset rows: 2600 MHz, HT off.`, '', '', '', '', '', '']);
-        xlData.push(['', '', '', '', '', '', '']);
-      }
-    }
-
-    // Section B: Spec Upgrade Impact + Pool Size Impact
-    if (xlPoolSize > 0) {
-      const isPerim   = scannerType === 'Perimeter';
-      const capKey    = scannerType;
-      const typeLabel = isPerim ? 'External/Perimeter scanner' : 'Internal scanner';
-      const curCap    = calcCapacity(capKey, memGBs, cpus, cpuMhz, hasHT);
-      const curMj     = calcMaxJobsPerScanner(curCap, mlScaling, b14, b15);
-      const curRounds = curMj > 0 ? Math.ceil(slices / (xlPoolSize * curMj)) : null;
-      const curTotMins = curRounds ? curRounds * xlObsMins : null;
-
-      function xlPct(mins) {
-        if (!mins || !curTotMins) return '—';
-        return `${((mins - curTotMins) / curTotMins * 100).toFixed(1)}%`;
-      }
-
-      xlData.push(['SPEC UPGRADE IMPACT', '', '', '', '', '', '']);
-      xlData.push([`${typeLabel} — ${xlPoolSize} scanner${xlPoolSize !== 1 ? 's' : ''}, ${xlObsMins} min/round, ${slices} total slices`, '', '', '', '', '', '']);
-      xlData.push(['Spec', 'vCPU', 'RAM (GB)', 'Max Jobs/Scanner', 'Rounds', 'Est. Duration', 'vs Your Config']);
-      xlPresets.forEach(p => {
-        const cap  = calcCapacity(capKey, p.mem, p.cpus, 2600, false);
-        const mj   = calcMaxJobsPerScanner(cap, mlScaling, b14, b15);
-        const rds  = mj > 0 ? Math.ceil(slices / (xlPoolSize * mj)) : null;
-        const mins = rds ? rds * xlObsMins : null;
-        xlData.push([p.label, p.cpus, p.mem, mj || '—', rds || '—', xlFmtDur(mins), xlPct(mins)]);
-      });
-      xlData.push([`Your Config`, cpus, memGBs, curMj || '—', curRounds || '—', xlFmtDur(curTotMins), 'baseline']);
-      xlData.push(['', '', '', '', '', '', '']);
-
-      xlData.push(['POOL SIZE IMPACT', '', '', '', '', '', '']);
-      xlData.push([`Spec: ${cpus}vCPU / ${memGBs} GB${hasHT ? ' / HT' : ''} — ${curMj || 0} max jobs/scanner`, '', '', '', '', '', '']);
-      xlData.push(['Scanner Count', 'Rounds', 'Est. Duration', 'vs Current Pool', '', '', '']);
-      const xlPoolMax = Math.min(Math.max(xlPoolSize * 2, 5), 20);
-      for (let p = 1; p <= xlPoolMax; p++) {
-        const rds  = curMj > 0 ? Math.ceil(slices / (p * curMj)) : null;
-        const mins = rds ? rds * xlObsMins : null;
-        xlData.push([
-          p === xlPoolSize ? `${p} (current)` : p,
-          rds || '—', xlFmtDur(mins),
-          p === xlPoolSize ? 'baseline' : xlPct(mins), '', '', '']);
-      }
-      xlData.push(['', '', '', '', '', '', '']);
-    }
-
-    xlData.push(['Ballpark estimates only. Per-round time is environment-dependent.', '', '', '', '', '', '']);
-    xlData.push(['Generated', new Date().toLocaleString(), '', '', '', '', '']);
+  // ── Sheet 2: Time Planner (VM/PC/PCI only, when any planner input is set) ──
+  const plannerSections = buildPlannerSections(plannerCtx);
+  if (plannerSections.length) {
+    const W = 9;
+    const pad = r => [...r, ...Array(Math.max(0, W - r.length)).fill('')];
+    const xlData = [pad(['QUALYS SCAN TIME PLANNER']), pad([])];
+    plannerSections.forEach(sec => {
+      xlData.push(pad([sec.title]), pad([sec.subtitle]), pad(sec.header));
+      sec.rows.forEach(r => xlData.push(pad(r)));
+      if (sec.note) xlData.push(pad([`Note: ${sec.note}`]));
+      xlData.push(pad([]));
+    });
+    xlData.push(pad(['Ballpark estimates only. Per-round time is environment-dependent.']));
+    xlData.push(pad(['Generated', new Date().toLocaleString()]));
 
     const ws2 = XLSX.utils.aoa_to_sheet(xlData);
-    ws2['!cols'] = [{ wch: 42 }, { wch: 8 }, { wch: 10 }, { wch: 18 }, { wch: 10 }, { wch: 18 }, { wch: 16 }];
+    ws2['!cols'] = [{ wch: 42 }, { wch: 14 }, { wch: 14 }, { wch: 20 }, { wch: 26 }, { wch: 26 }, { wch: 20 }, { wch: 26 }, { wch: 26 }];
     XLSX.utils.book_append_sheet(wb, ws2, 'Time Planner');
   }
 
